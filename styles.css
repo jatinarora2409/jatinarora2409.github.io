@@ -1,0 +1,909 @@
+/*
+  Jatin Arora: personal site.
+  Plain CSS. No build step, no web fonts, no external requests.
+
+  Type: a serif system stack for the name, headings and the list that answers
+  "what does he know"; a sans system stack for running text.
+  One accent colour, used for links only.
+
+  Layout: one text column. From 60rem up, section labels hang in a left
+  margin and the section index becomes a slim bar that stays at the top.
+*/
+
+/* ---------- Tokens ---------- */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #fbfaf6;
+  --ink: #1c1a17;
+  --ink-soft: #37332e;
+  --muted: #5e5950;
+  --rule: #ddd8cd;
+  --accent: #7a2c25;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    "URW Palladio L", P052, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", "Liberation Sans", Arial, sans-serif;
+
+  --measure: 34rem;   /* running text column: about 65 to 72 characters */
+  --gutter: 10rem;    /* margin column for section labels on wide screens */
+  --gap: 2.5rem;
+  --bar: 2.75rem;     /* height of the section index bar on wide screens */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161513;
+    --ink: #ece8df;
+    --ink-soft: #d6d1c6;
+    --muted: #a9a296;
+    --rule: #38352f;
+    --accent: #e5a399;
+  }
+}
+
+/* Readers who ask for more contrast get body ink for secondary text. */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--ink-soft);
+    --rule: var(--muted);
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 16px on phones, rising to 18px on wide screens; rem units follow. */
+  font-size: clamp(100%, 93% + 0.3vw, 112.5%);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd,
+address {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: max(1px, 0.055em);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: max(2px, 0.11em);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Text for screen readers only. */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A hyphenated name or term that must not break across lines. */
+.nw {
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 0 0 4px 4px;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline-color: var(--paper);
+  outline-offset: -4px;
+}
+
+/* Small capital labels: the section index, group headings, list labels. */
+.toc a,
+.kicker,
+.glance-list dt,
+.contact-list dt {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* ---------- Page frame ---------- */
+
+.page {
+  --pad: clamp(1.25rem, 5vw, 2.5rem);
+  max-width: calc(var(--measure) + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  padding-block: clamp(2.5rem, 9vw, 5.5rem) 0;
+}
+
+.masthead h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 1.9rem + 3.4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.tagline {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 1.05rem + 0.6vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* One sentence per line. */
+.tagline span {
+  display: block;
+  text-wrap: balance;
+}
+
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.4rem;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.masthead .profiles {
+  margin-top: 1.4rem;
+}
+
+.profiles a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+/* ---------- Section index ---------- */
+
+.toc {
+  padding-block: 1.5rem 1.75rem;
+}
+
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  list-style: none;
+}
+
+/* On phones the six links sit as three and three, whatever the system font:
+   an empty full-width item after the third link ends the first row.
+   From 40rem up there is room for all six on one row. */
+@media not all and (min-width: 40rem) {
+  .toc ul::before {
+    content: "";
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .toc li:nth-child(n + 4) {
+    order: 2;
+  }
+}
+
+.toc a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  font-weight: 500;
+  text-decoration-line: none;
+  white-space: nowrap;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Only useful once the index stays on screen (wide layout). */
+.toc-top {
+  display: none;
+}
+
+/* ---------- Sections ---------- */
+
+main > section,
+.colophon {
+  padding-block: 2.25rem 2.75rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 0.5rem;
+}
+
+h2 {
+  margin-bottom: 1.1rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.prose p {
+  text-wrap: pretty;
+}
+
+.kicker {
+  margin-bottom: 1rem;
+}
+
+* + .kicker {
+  margin-top: 2.4rem;
+}
+
+/* ---------- At a glance ---------- */
+
+/* Below the wide layout the two labels explain themselves, so the heading
+   is kept for screen readers only. */
+@media not all and (min-width: 60rem) {
+  .glance {
+    padding-block: 1.75rem 2rem;
+  }
+
+  .glance > h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.glance-list {
+  display: grid;
+  gap: 1.15rem 2.25rem;
+}
+
+.glance-list dt {
+  margin-bottom: 0.3rem;
+}
+
+/* Lines of even length, so no word is left alone on the last line. */
+.glance-list dd {
+  font-size: 0.97rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* Background and education side by side, in two equal columns. */
+@media (min-width: 36rem) {
+  .glance-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Focus areas ---------- */
+
+/* The answer to "what does he know", set in the heading face. */
+.focus {
+  list-style: none;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.focus li + li {
+  margin-top: 0.55rem;
+}
+
+/* A line that wraps breaks near its middle, not one word from its end. */
+.focus li {
+  text-wrap: balance;
+}
+
+.focus .detail {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ---------- Dated entries: experience and education ---------- */
+
+.role + .role {
+  margin-top: 2.1rem;
+}
+
+.role-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+
+.role-org {
+  grid-column: 1;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.role-dates,
+.dated-when {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.role-dates {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.role-title {
+  grid-column: 1 / -1;
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.role-desc {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.role-desc::before {
+  content: "\00a0\00a0\00b7\00a0\00a0";
+  content: "\00a0\00a0\00b7\00a0\00a0" / "";
+}
+
+.points {
+  margin-top: 0.75rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+  list-style: "\2013\00a0\00a0";
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+.points li::marker {
+  color: var(--muted);
+}
+
+.points li + li {
+  margin-top: 0.45rem;
+}
+
+/* ---------- Projects ---------- */
+
+.project + .project {
+  margin-top: 1.75rem;
+}
+
+.project-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+/* A heading that is also a link: ink text, accent underline, so it stays quiet. */
+.project-title a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+.project-title a:hover {
+  color: var(--accent);
+}
+
+.project-meta {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* A closing remark in the meta line, set on a line of its own. */
+.project-note {
+  display: block;
+}
+
+.project-text {
+  margin-top: 0.55rem;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.dated {
+  list-style: none;
+}
+
+.dated li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+
+.dated li + li {
+  margin-top: 0.8rem;
+}
+
+.dated-what {
+  font-weight: 600;
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+
+.dated-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-email {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+.contact-email a {
+  display: inline-block;
+  padding-block: 0.15rem;
+}
+
+.contact-list {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+}
+
+.contact-list > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: baseline;
+}
+
+.contact-list dd {
+  overflow-wrap: anywhere;
+}
+
+.contact-list a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.fine {
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.fine a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: inherit;
+}
+
+/* ---------- Narrow screens: dates and labels drop onto their own lines ---------- */
+
+@media (max-width: 36rem) {
+  .role-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .role-dates {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .role-desc {
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  .role-desc::before {
+    content: none;
+  }
+
+  .dated li {
+    display: block;
+  }
+
+  .contact-list {
+    gap: 0.6rem;
+  }
+
+  .contact-list > div {
+    display: block;
+  }
+
+  .contact-list a {
+    padding-block: 0.1rem;
+  }
+}
+
+/* ---------- Wide screens: labels hang in the margin, the index stays on top ---------- */
+
+@media (min-width: 60rem) {
+  /* Jump targets and keyboard focus stay clear of the index bar. */
+  html {
+    scroll-padding-top: var(--bar);
+  }
+
+  .page {
+    max-width: calc(var(--gutter) + var(--gap) + var(--measure) + 2 * var(--pad));
+  }
+
+  .masthead,
+  main > section,
+  .colophon {
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, var(--measure));
+    column-gap: var(--gap);
+    align-items: baseline;
+  }
+
+  .masthead {
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .masthead > * {
+    grid-column: 2;
+  }
+
+  /* The index: a slim bar under the masthead that stays at the top on scroll. */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-block: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* One row, spread across the full width. The links never wrap or shrink,
+     so the bar keeps its height whatever the system font. */
+  .toc ul {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 0.9rem;
+    min-height: var(--bar);
+  }
+
+  .toc li {
+    flex: none;
+  }
+
+  .toc-top {
+    display: block;
+  }
+
+  main > section,
+  .colophon {
+    padding-block: 2.5rem 3rem;
+    scroll-margin-top: 0;
+  }
+
+  /* The bar already draws the rule above the first section. */
+  main > section:first-child {
+    border-top: 0;
+  }
+
+  main > section > h2,
+  .colophon > h2 {
+    grid-column: 1;
+    margin-bottom: 0;
+    font-size: 1.2rem;
+  }
+
+  /* In a long section the label follows the reader down the margin. */
+  main > section > h2 {
+    position: sticky;
+    top: calc(var(--bar) + 1.5rem);
+  }
+
+  main > section > .body,
+  .colophon > .body {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Print: two pages ---------- */
+
+@media print {
+  @page {
+    margin: 13mm 15mm;
+  }
+
+  :root {
+    --paper: #fff;
+    --ink: #000;
+    --ink-soft: #111;
+    --muted: #444;
+    --rule: #bdbdbd;
+    --accent: #000;
+    --measure: 100%;
+    --gutter: 6.5rem;
+    --gap: 1.25rem;
+  }
+
+  html {
+    font-size: 9pt;
+  }
+
+  body {
+    background: #fff;
+    line-height: 1.42;
+  }
+
+  .skip-link,
+  .toc,
+  .glance,
+  .colophon {
+    display: none !important;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .masthead {
+    padding-block: 0 0.9rem;
+  }
+
+  .masthead h1 {
+    font-size: 2.4rem;
+  }
+
+  .tagline {
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  .masthead .profiles {
+    margin-top: 0.5rem;
+    gap: 0 1.5rem;
+    font-size: 0.92rem;
+  }
+
+  .profiles a {
+    padding-block: 0;
+  }
+
+  .masthead .profiles a[data-print]::after {
+    content: ": " attr(data-print);
+  }
+
+  .masthead,
+  main > section {
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
+    column-gap: var(--gap);
+    align-items: baseline;
+  }
+
+  .masthead > * {
+    grid-column: 1 / -1;
+  }
+
+  main > section {
+    padding-block: 0.7rem 0.8rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  main > section > h2 {
+    position: static;
+    grid-column: 1;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+  }
+
+  main > section > .body {
+    grid-column: 2;
+  }
+
+  .focus {
+    columns: 2;
+    column-gap: 2rem;
+    font-size: 1rem;
+  }
+
+  .focus li {
+    break-inside: avoid;
+  }
+
+  .focus li + li {
+    margin-top: 0.2rem;
+  }
+
+  .role + .role {
+    margin-top: 0.75rem;
+  }
+
+  .role-org {
+    font-size: 1.08rem;
+  }
+
+  .points {
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  .points li + li {
+    margin-top: 0.15rem;
+  }
+
+  .kicker {
+    margin-bottom: 0.4rem;
+  }
+
+  * + .kicker {
+    margin-top: 0.9rem;
+  }
+
+  .project + .project {
+    margin-top: 0.7rem;
+  }
+
+  .project-title {
+    font-size: 1.05rem;
+  }
+
+  .project-title a[data-print]::after {
+    content: "  (" attr(data-print) ")";
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .project-meta {
+    margin-top: 0.1rem;
+  }
+
+  /* The page is wide enough for the remark to stay on the meta line. */
+  .project-note {
+    display: inline;
+  }
+
+  .project-note::before {
+    content: "\00b7\00a0";
+  }
+
+  .project-text {
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .dated li + li {
+    margin-top: 0.3rem;
+  }
+
+  .dated-note {
+    display: inline;
+  }
+
+  .dated-note::before {
+    content: "\00a0\00b7\00a0 ";
+  }
+
+  .prose p + p {
+    margin-top: 0.5em;
+  }
+
+  h2,
+  h3,
+  h4,
+  .role-head {
+    break-after: avoid;
+  }
+
+  .role,
+  .project,
+  .dated li,
+  .prose p {
+    break-inside: avoid;
+  }
+}
