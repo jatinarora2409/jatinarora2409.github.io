@@ -132,7 +132,8 @@
         py: 0,
         d: 0,
         heat: 0,
-        rank: 0
+        rank: 0,
+        skip: false
       });
     }
     return out;
@@ -153,6 +154,10 @@
     var kText = hero.querySelector('[data-k-text]');
     var hint = hero.querySelector('[data-hint]');
     var playButton = hero.querySelector('[data-play]');
+    var fewerButton = hero.querySelector('[data-k="-1"]');
+    var moreButton = hero.querySelector('[data-k="1"]');
+    // Small type that the points keep clear of.
+    var smallType = hero.querySelectorAll('.lede, .profiles, .fig-text');
 
     var INK = '243, 241, 234';
     var SPARK = '255, 106, 58';
@@ -164,10 +169,12 @@
     var K_MIN = 1;
     var K_MAX = 12;
     var IDLE_AFTER = 2200;
+    var TYPE_MARGIN = 6;
 
     var rnd = seeded(872);
     var all = makePoints(620, 2409);
     var order = [];
+    var labels = [];
     var n = 0;
     var w = 0;
     var h = 0;
@@ -221,6 +228,33 @@
       stage = { x0: plot.x0 + inset, x1: plot.x1 - inset, y0: plot.y0 + inset, y1: plot.y1 - inset };
     }
 
+    // A point whose home lies behind small type is left out of the figure,
+    // so that none can read as a full stop or a separator. The margin allows
+    // for its size and its sway, so it never drifts in either.
+    function clearType() {
+      var box = hero.getBoundingClientRect();
+      var boxes = [];
+      var i;
+      for (i = 0; i < smallType.length; i++) {
+        var type = smallType[i].getBoundingClientRect();
+        if (type.width > 0 && type.height > 0) {
+          boxes.push([type.left - box.left, type.top - box.top, type.right - box.left, type.bottom - box.top]);
+        }
+      }
+      for (i = 0; i < all.length; i++) {
+        var p = all[i];
+        var margin = TYPE_MARGIN + RADIUS[p.weight] + p.sway;
+        p.skip = false;
+        for (var j = 0; j < boxes.length && !p.skip; j++) {
+          var b = boxes[j];
+          p.skip = p.hx > b[0] - margin && p.hx < b[2] + margin && p.hy > b[1] - margin && p.hy < b[3] + margin;
+        }
+        if (p.skip) {
+          p.heat = 0;
+        }
+      }
+    }
+
     function resize() {
       var box = hero.getBoundingClientRect();
       var nw = Math.round(box.width);
@@ -235,12 +269,14 @@
       w = nw;
       h = nh;
       measure();
-      if (!first && before.x0 === plot.x0 && before.x1 === plot.x1 && before.y0 === plot.y0 && before.y1 === plot.y1 &&
+      // Sharp on dense screens, without an oversized canvas on very large ones.
+      var ratio = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(6e6 / (w * h))));
+      if (!first && ratio === dpr &&
+          before.x0 === plot.x0 && before.x1 === plot.x1 && before.y0 === plot.y0 && before.y1 === plot.y1 &&
           canvas.width === Math.round(w * dpr) && canvas.height === Math.round(h * dpr)) {
         return;
       }
-      // Sharp on dense screens, without an oversized canvas on very large ones.
-      dpr = Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(6e6 / (w * h))));
+      dpr = ratio;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
 
@@ -260,6 +296,7 @@
           p.heat = 0;
         }
       }
+      clearType();
       // The query keeps its place within the plot.
       q.x = plot.x0 + clamp(fx, 0, 1) * plotW;
       q.y = plot.y0 + clamp(fy, 0, 1) * plotH;
@@ -324,19 +361,23 @@
       q.y += (target.y - q.y) * ease;
 
       // Nearest neighbors by plain distance: sort all points, keep the first k.
-      order.length = n;
+      var shown = 0;
       for (i = 0; i < n; i++) {
         p = all[i];
+        p.rank = 0;
+        if (p.skip) {
+          continue;
+        }
         var dx = p.px - q.x;
         var dy = p.py - q.y;
         p.d = Math.sqrt(dx * dx + dy * dy);
-        p.rank = 0;
-        order[i] = p;
+        order[shown++] = p;
       }
+      order.length = shown;
       order.sort(function (m, o) {
         return m.d - o.d;
       });
-      var kk = Math.min(k, n);
+      var kk = Math.min(k, shown);
       for (i = 0; i < kk; i++) {
         order[i].rank = i + 1;
       }
@@ -384,7 +425,7 @@
         ctx.beginPath();
         for (i = 0; i < n; i++) {
           p = all[i];
-          if (p.weight === band) {
+          if (p.weight === band && !p.skip) {
             ctx.moveTo(p.px + r, p.py);
             ctx.arc(p.px, p.py, r, 0, TAU);
           }
@@ -458,17 +499,35 @@
         ctx.fill();
       }
 
-      // Rank of each neighbor, nearest first.
+      // Rank of each neighbor, nearest first. Two neighbors on almost the
+      // same spot would print one number over the other, so a number that
+      // would touch one already drawn is left out.
       ctx.font = FONT;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'center';
+      var drawn = 0;
       for (i = 0; i < kk; i++) {
         p = order[i];
         if (p.heat < 0.05 || p.d < 26) {
           continue;
         }
+        var lx = p.px + ((p.px - q.x) / p.d) * 15;
+        var ly = p.py + ((p.py - q.y) / p.d) * 15;
+        // Half the width of the number: a digit is about 7px wide.
+        var half = i > 8 ? 7 : 3.5;
+        var clear = true;
+        for (var j = 0; j < drawn && clear; j += 3) {
+          clear = Math.abs(lx - labels[j]) >= half + labels[j + 2] + 2 || Math.abs(ly - labels[j + 1]) >= 10;
+        }
+        if (!clear) {
+          continue;
+        }
+        labels[drawn] = lx;
+        labels[drawn + 1] = ly;
+        labels[drawn + 2] = half;
+        drawn += 3;
         ctx.fillStyle = 'rgba(' + INK + ', ' + (0.86 * p.heat).toFixed(3) + ')';
-        ctx.fillText(String(i + 1), p.px + ((p.px - q.x) / p.d) * 15, p.py + ((p.py - q.y) / p.d) * 15);
+        ctx.fillText(String(i + 1), lx, ly);
       }
 
       // The query: a ring with a center dot and four ticks.
@@ -552,10 +611,12 @@
       step(last);
     }
 
+    // The query follows the pointer, but stays inside the plot: it is never
+    // drawn under the copy or the controls.
     function sendTo(event) {
       var box = canvas.getBoundingClientRect();
-      target.x = clamp(event.clientX - box.left, 0, w);
-      target.y = clamp(event.clientY - box.top, 0, h);
+      target.x = clamp(event.clientX - box.left, stage.x0, stage.x1);
+      target.y = clamp(event.clientY - box.top, stage.y0, stage.y1);
     }
 
     // Text is only written when it changes, so nothing is announced twice.
@@ -565,15 +626,34 @@
       }
     }
 
+    // A step button at the end of its range says so. It is not disabled
+    // outright, so keyboard focus stays where it is.
+    function limit(button, atEnd) {
+      if (!button) {
+        return;
+      }
+      if (atEnd) {
+        button.setAttribute('aria-disabled', 'true');
+      } else {
+        button.removeAttribute('aria-disabled');
+      }
+    }
+
     function describe() {
       say(kOut, 'k = ' + k);
       say(kText, k === 1 ? 'its closest point' : 'its ' + WORDS[k - 1] + ' closest points');
+      limit(fewerButton, k <= K_MIN);
+      limit(moreButton, k >= K_MAX);
       if (playing) {
         say(hint, canHover.matches ? 'Move the pointer to steer the query.' : 'Tap to move the query.');
       } else {
         say(hint, canHover.matches ? 'Click to place the query.' : 'Tap to place the query.');
       }
       say(playButton, playing ? 'Pause' : 'Play');
+      // New words can wrap the caption differently.
+      if (w) {
+        clearType();
+      }
     }
 
     function setPlaying(value) {
@@ -604,7 +684,12 @@
       wake();
     }, { passive: true });
 
-    hero.addEventListener('pointerleave', function () {
+    hero.addEventListener('pointerleave', function (event) {
+      // A finger lifting after a tap also leaves: the query then holds for
+      // as long as it does under a resting mouse pointer.
+      if (event.pointerType === 'touch') {
+        return;
+      }
       // Hand back to the wander soon after the pointer goes.
       pointerAt = Math.min(pointerAt, window.performance.now() - IDLE_AFTER + 700);
     }, { passive: true });
@@ -642,6 +727,27 @@
     } else {
       window.addEventListener('resize', resize);
     }
+
+    // A window dragged to a screen of another density keeps its size on the
+    // page, so nothing above fires. A media query for the present density
+    // stops matching at that moment; it is asked afresh after each change.
+    function watchDensity() {
+      if (!window.matchMedia) {
+        return;
+      }
+      var density = window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+      var changed = function () {
+        if (density.removeEventListener) {
+          density.removeEventListener('change', changed);
+        } else if (density.removeListener) {
+          density.removeListener(changed);
+        }
+        resize();
+        watchDensity();
+      };
+      listen(density, changed);
+    }
+    watchDensity();
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -785,21 +891,26 @@
     var copyStatus = doc.querySelector('[data-copy-status]');
     var copyLabel = copyButton.textContent;
     var copyTimer = 0;
+    // Shows the outcome on the button and to screen readers, then restores both.
+    var copyResult = function (label, status) {
+      copyButton.textContent = label;
+      if (copyStatus) {
+        copyStatus.textContent = status;
+      }
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(function () {
+        copyButton.textContent = copyLabel;
+        if (copyStatus) {
+          copyStatus.textContent = '';
+        }
+      }, 1600);
+    };
     copyButton.addEventListener('click', function () {
       window.navigator.clipboard.writeText(copyButton.getAttribute('data-copy')).then(function () {
-        copyButton.textContent = 'Copied';
-        if (copyStatus) {
-          copyStatus.textContent = 'Email address copied.';
-        }
-        window.clearTimeout(copyTimer);
-        copyTimer = window.setTimeout(function () {
-          copyButton.textContent = copyLabel;
-          if (copyStatus) {
-            copyStatus.textContent = '';
-          }
-        }, 1600);
+        copyResult('Copied', 'Email address copied.');
       }, function () {
-        copyButton.hidden = true;
+        // The button stays, so keyboard focus is not lost.
+        copyResult('Copy failed', 'Copy failed');
       });
     });
     copyButton.hidden = false;

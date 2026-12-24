@@ -16,11 +16,16 @@
 <meta property="og:description" content="Jatin Arora, Member of Technical Staff at Harvey AI. AI lead with 9+ years in machine learning, AI agent systems and software engineering. Experience, focus areas and projects.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230b0c0f'/%3E%3Cpath%20d='M22%2042L46%2016M22%2042L50%2040M22%2042L27%2013'%20stroke='%23ff6a3a'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Ccircle%20cx='46'%20cy='16'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='27'%20cy='13'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='22'%20cy='42'%20r='9'%20fill='%230b0c0f'%20stroke='%23f3f1ea'%20stroke-width='4'/%3E%3C/svg%3E">
+<!-- The same mark as files, favicon.ico and this one, for browsers that do not take an SVG icon. -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Runs before the first paint. Nothing is fetched.
      1. Applies a saved light or dark choice.
      2. Marks the page as scripted, so the still drawing of the figure is not shown
         and then swapped. If the live figure has not started after three seconds,
-        the mark is taken off and the still drawing appears. -->
+        the mark is taken off and the still drawing appears.
+     3. script.js keeps the theme switch in step with a saved choice. If it has not
+        done so after the same three seconds, the choice is handed to the switch,
+        which the stylesheet reads directly, so the switch still works. -->
 <script>
 (function () {
   var page = document.documentElement;
@@ -34,6 +39,16 @@
   window.setTimeout(function () {
     if (!page.classList.contains('has-field')) {
       page.classList.remove('js');
+    }
+    var theme = page.getAttribute('data-theme');
+    var radio = theme ? document.querySelector('.theme input[value="' + theme + '"]') : null;
+    if (radio && !radio.checked && window.CSS && CSS.supports && CSS.supports('selector(:has(a))')) {
+      // A choice already made with the switch in these three seconds is kept.
+      var auto = document.querySelector('.theme input[value="auto"]');
+      if (!auto || auto.checked) {
+        radio.checked = true;
+      }
+      page.removeAttribute('data-theme');
     }
   }, 3000);
 })();
@@ -125,9 +140,9 @@
     <canvas class="field" aria-hidden="true"></canvas>
     <!-- The same figure, drawn still, for when scripts are off. -->
     <svg class="field-static" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-    <path class="pt" stroke-width="2.8" opacity="0.4" d="M1079.3 291.8h.01M1021.1 149.9h.01M1073.9 373.2h.01M1331.6 367.6h.01M1462 409.1h.01M1490.2 544.6h.01M1445.8 218.4h.01M1172.4 154.8h.01M962.9 242.5h.01M974.2 167h.01M1487.2 646h.01M1100.1 456.8h.01M1111.7 373.3h.01M1289.8 516.1h.01M1514.9 175.4h.01M582.6 765.7h.01M1342.3 393.8h.01M1119.8 689.9h.01M1269 534.8h.01M1313.2 349.2h.01M1111.8 158.6h.01M1407.5 212h.01M968.6 216.4h.01M1076.9 347.1h.01M1361.4 488h.01M1131.3 448h.01M1126.9 181.4h.01M1482.7 252.8h.01M756.9 264.8h.01M640.1 284.6h.01M1179.8 628.1h.01M1320.8 754.9h.01M1252 719.1h.01M117.6 691.9h.01M952.3 291h.01M1479.2 458.9h.01M1426.8 530.6h.01M101.4 556.3h.01M982.8 576.2h.01M1165.5 684.9h.01M1441.4 474.7h.01M388 375.4h.01M907.1 147.8h.01M220.7 321.8h.01M1176.2 187h.01M1494.7 281.8h.01M1399.5 399.5h.01M1315.5 536h.01M1110.4 239.8h.01M1327.2 494.5h.01M384.2 457.5h.01M584.9 618.6h.01M1546.5 557.5h.01M1162.4 756.6h.01M993.3 751.5h.01M1422.2 447h.01M1195.3 371.7h.01M1109.2 57.7h.01M512.2 288.1h.01M1147.1 641.5h.01M879.8 797.3h.01M1317.5 635.2h.01M361.7 324h.01M1184.8 296.7h.01M1397.2 215.3h.01M1435.7 275.4h.01M1096.1 675.3h.01M96.2 104.7h.01M925.2 217h.01M1471.9 578.8h.01M987.1 483.5h.01M1199 166.7h.01M819.2 107.4h.01M1071.9 451.1h.01M1455.3 765h.01M1390.7 349.1h.01M906.6 626h.01M1074.7 211.3h.01M985.1 328.1h.01M1144.5 729.6h.01M1358.3 167h.01M1156.3 413.8h.01M976.5 120.5h.01M1190.4 751.4h.01M893.9 679.1h.01M1250.4 748.5h.01M893.3 389.5h.01M1268.7 653h.01M965.7 485h.01M987.7 199.2h.01M1217.7 133h.01M1103.2 478.1h.01M255.7 81.3h.01M756.4 83.9h.01M346.4 529.8h.01M1562.3 572.7h.01M1522.4 616h.01M381 653.8h.01M1440.2 114.9h.01"/>
-    <path class="pt" stroke-width="4.1" opacity="0.6" d="M896 584.8h.01M1417.9 316.8h.01M564.3 494.8h.01M1151.9 355.1h.01M1031.8 319.5h.01M1214.4 106.4h.01M453.5 59.7h.01M1400.8 464.2h.01M1189.3 654.7h.01M1511.2 658.3h.01M1446.7 246h.01M1540.8 629h.01M1345.8 457.1h.01M1280.3 347.3h.01M422.2 344h.01M1177.2 220.1h.01M993.7 625.8h.01M659.1 801.6h.01M714.6 655.1h.01M948 649.3h.01M1528.1 475.5h.01M1057 205.1h.01M459.3 252.1h.01M1080.2 488.2h.01M1011.4 177.7h.01M1453.6 622.6h.01M1201.1 236.5h.01M1443 304.1h.01M94.4 442.7h.01M1539.5 494.2h.01M405.3 736.9h.01M1465 173.1h.01M1064.9 161.3h.01M493.5 499.2h.01M411.1 504.6h.01M1247.1 660.4h.01M933.4 256.1h.01M1248.9 498.6h.01M246.3 185h.01M1314 471h.01M546 669.7h.01M1477.5 747.9h.01M1152.7 795.2h.01M1272.1 671.5h.01M1417.3 244.7h.01M1518.5 426.5h.01M955.1 549.6h.01M1414.2 739.2h.01M995.1 150.1h.01M647.2 333.5h.01M1393 257.6h.01M1272.7 167.9h.01M940.7 189.7h.01M150.7 75.8h.01M704.1 707.8h.01M1226.5 389.2h.01M1342 561.1h.01M158.2 354.3h.01M1450.9 656.1h.01M977 123h.01M93.4 197.4h.01M1548.2 519.9h.01M1480.4 364.7h.01M1069.4 509.1h.01M1232.9 175.4h.01M1202.7 681.9h.01M1264 443.1h.01M244.9 382.5h.01M1130.3 516.8h.01M1259.7 137h.01M827 494.1h.01M652.4 163.9h.01M1154.5 200.5h.01M1530.3 760.8h.01M1269.4 568.1h.01M1209.5 710.4h.01M990.8 288.8h.01M1195 427.1h.01M801.5 403h.01M387.5 417.9h.01M1556 435.6h.01M1317.9 285.2h.01M1204.3 618.4h.01M709.7 125.7h.01M1463.9 718.3h.01M874.8 638.8h.01M1083.7 142.6h.01M617.4 76.7h.01M1383 428.8h.01M1432.4 406.8h.01M52.7 802h.01M1320.9 315h.01M1197.5 719.1h.01M1173.9 391.5h.01"/>
-    <path class="pt" stroke-width="5.6" opacity="0.86" d="M1514.8 392.2h.01M1439.8 725.3h.01M1295.5 452.1h.01M1256.6 368.6h.01M166 264.2h.01M428.6 604.2h.01M1290.7 707.3h.01M1314.9 344.3h.01M938.5 554.3h.01M1288.8 485.8h.01M1155.2 318h.01M1118.1 412.5h.01M1422.5 148.1h.01M346.6 720.6h.01M1487.7 711.3h.01M1504.7 487h.01M447.2 817.2h.01M1044.8 668.7h.01M1557.9 475.3h.01M804.9 651.5h.01M946.5 588.9h.01M1492.2 581.7h.01M1021.6 215.5h.01M1050.1 254.5h.01M1176.8 480.3h.01M292.9 110.6h.01M594.5 450.1h.01M82.8 257.6h.01M1449.4 335.7h.01M1392.1 488.6h.01M1234.4 479.2h.01M1010.6 271.9h.01M1311.8 224.3h.01M1229.2 203.1h.01M294 479.4h.01M971.2 164.7h.01M202.6 498.7h.01M1201 199.9h.01M1228.5 678h.01M1566.4 239.6h.01M1459.7 682.4h.01M527.3 324.8h.01M960.7 621h.01M1192.6 93h.01M904.7 593.8h.01M1012.7 245.5h.01M932.8 687.4h.01M1507.7 518.7h.01M1433.3 186.6h.01M1035.2 592.5h.01M1260.7 317.7h.01M830.7 711.5h.01M111 741.9h.01M67.9 842h.01M257 231.7h.01M1496.8 690.5h.01M1025.6 636.1h.01M1551.1 285.1h.01M985 650.2h.01M1545.2 729.7h.01M745.3 560.7h.01M894.1 198.4h.01M1264.1 216.2h.01M533.9 544.6h.01M1306 199.4h.01M1437.1 783.6h.01M1056.6 113.6h.01M991.6 526.2h.01M1325.5 439.1h.01M1365.2 763.1h.01M1011.5 763.9h.01M1048 698.5h.01M1382.2 555.6h.01M1139.4 712.5h.01M275.3 643.2h.01M1192.2 124.3h.01M1083.2 420h.01M1199.8 543.5h.01M1535.9 666.1h.01"/>
+    <path class="pt" stroke-width="2.8" opacity="0.4" d="M1079.3 291.8h.01M1021.1 149.9h.01M1073.9 373.2h.01M1331.6 367.6h.01M1462 409.1h.01M1490.2 544.6h.01M1445.8 218.4h.01M1172.4 154.8h.01M962.9 242.5h.01M974.2 167h.01M1487.2 646h.01M1100.1 456.8h.01M1111.7 373.3h.01M1289.8 516.1h.01M1514.9 175.4h.01M1342.3 393.8h.01M1119.8 689.9h.01M1269 534.8h.01M1313.2 349.2h.01M1111.8 158.6h.01M1407.5 212h.01M968.6 216.4h.01M1076.9 347.1h.01M1361.4 488h.01M1131.3 448h.01M1126.9 181.4h.01M1482.7 252.8h.01M756.9 264.8h.01M640.1 284.6h.01M1179.8 628.1h.01M1320.8 754.9h.01M1252 719.1h.01M952.3 291h.01M1479.2 458.9h.01M1426.8 530.6h.01M982.8 576.2h.01M1165.5 684.9h.01M1441.4 474.7h.01M388 375.4h.01M907.1 147.8h.01M220.7 321.8h.01M1176.2 187h.01M1494.7 281.8h.01M1399.5 399.5h.01M1315.5 536h.01M1110.4 239.8h.01M1327.2 494.5h.01M384.2 457.5h.01M1546.5 557.5h.01M1162.4 756.6h.01M993.3 751.5h.01M1422.2 447h.01M1195.3 371.7h.01M1109.2 57.7h.01M512.2 288.1h.01M1147.1 641.5h.01M879.8 797.3h.01M1317.5 635.2h.01M361.7 324h.01M1184.8 296.7h.01M1397.2 215.3h.01M1435.7 275.4h.01M1096.1 675.3h.01M96.2 104.7h.01M925.2 217h.01M1471.9 578.8h.01M987.1 483.5h.01M1199 166.7h.01M819.2 107.4h.01M1071.9 451.1h.01M1455.3 765h.01M1390.7 349.1h.01M906.6 626h.01M1074.7 211.3h.01M985.1 328.1h.01M1144.5 729.6h.01M1358.3 167h.01M1156.3 413.8h.01M976.5 120.5h.01M1190.4 751.4h.01M893.9 679.1h.01M1250.4 748.5h.01M893.3 389.5h.01M1268.7 653h.01M965.7 485h.01M987.7 199.2h.01M1217.7 133h.01M1103.2 478.1h.01M255.7 81.3h.01M756.4 83.9h.01M346.4 529.8h.01M1562.3 572.7h.01M1522.4 616h.01M1440.2 114.9h.01"/>
+    <path class="pt" stroke-width="4.1" opacity="0.6" d="M896 584.8h.01M1417.9 316.8h.01M564.3 494.8h.01M1151.9 355.1h.01M1031.8 319.5h.01M1214.4 106.4h.01M453.5 59.7h.01M1400.8 464.2h.01M1189.3 654.7h.01M1511.2 658.3h.01M1446.7 246h.01M1540.8 629h.01M1345.8 457.1h.01M1280.3 347.3h.01M422.2 344h.01M1177.2 220.1h.01M993.7 625.8h.01M714.6 655.1h.01M948 649.3h.01M1528.1 475.5h.01M1057 205.1h.01M459.3 252.1h.01M1080.2 488.2h.01M1011.4 177.7h.01M1453.6 622.6h.01M1201.1 236.5h.01M1443 304.1h.01M94.4 442.7h.01M1539.5 494.2h.01M1465 173.1h.01M1064.9 161.3h.01M493.5 499.2h.01M411.1 504.6h.01M1247.1 660.4h.01M933.4 256.1h.01M1248.9 498.6h.01M246.3 185h.01M1314 471h.01M1477.5 747.9h.01M1152.7 795.2h.01M1272.1 671.5h.01M1417.3 244.7h.01M1518.5 426.5h.01M955.1 549.6h.01M1414.2 739.2h.01M995.1 150.1h.01M647.2 333.5h.01M1393 257.6h.01M1272.7 167.9h.01M940.7 189.7h.01M150.7 75.8h.01M1226.5 389.2h.01M1342 561.1h.01M158.2 354.3h.01M1450.9 656.1h.01M977 123h.01M93.4 197.4h.01M1548.2 519.9h.01M1480.4 364.7h.01M1069.4 509.1h.01M1232.9 175.4h.01M1202.7 681.9h.01M1264 443.1h.01M244.9 382.5h.01M1130.3 516.8h.01M1259.7 137h.01M827 494.1h.01M652.4 163.9h.01M1154.5 200.5h.01M1530.3 760.8h.01M1269.4 568.1h.01M1209.5 710.4h.01M990.8 288.8h.01M1195 427.1h.01M801.5 403h.01M387.5 417.9h.01M1556 435.6h.01M1317.9 285.2h.01M1204.3 618.4h.01M709.7 125.7h.01M1463.9 718.3h.01M874.8 638.8h.01M1083.7 142.6h.01M617.4 76.7h.01M1383 428.8h.01M1432.4 406.8h.01M52.7 802h.01M1320.9 315h.01M1197.5 719.1h.01M1173.9 391.5h.01"/>
+    <path class="pt" stroke-width="5.6" opacity="0.86" d="M1514.8 392.2h.01M1439.8 725.3h.01M1295.5 452.1h.01M1256.6 368.6h.01M166 264.2h.01M1290.7 707.3h.01M1314.9 344.3h.01M938.5 554.3h.01M1288.8 485.8h.01M1155.2 318h.01M1118.1 412.5h.01M1422.5 148.1h.01M1487.7 711.3h.01M1504.7 487h.01M1044.8 668.7h.01M1557.9 475.3h.01M804.9 651.5h.01M946.5 588.9h.01M1492.2 581.7h.01M1021.6 215.5h.01M1050.1 254.5h.01M1176.8 480.3h.01M292.9 110.6h.01M594.5 450.1h.01M82.8 257.6h.01M1449.4 335.7h.01M1392.1 488.6h.01M1234.4 479.2h.01M1010.6 271.9h.01M1311.8 224.3h.01M1229.2 203.1h.01M294 479.4h.01M971.2 164.7h.01M202.6 498.7h.01M1201 199.9h.01M1228.5 678h.01M1566.4 239.6h.01M1459.7 682.4h.01M527.3 324.8h.01M960.7 621h.01M1192.6 93h.01M904.7 593.8h.01M1012.7 245.5h.01M932.8 687.4h.01M1507.7 518.7h.01M1433.3 186.6h.01M1035.2 592.5h.01M1260.7 317.7h.01M257 231.7h.01M1496.8 690.5h.01M1025.6 636.1h.01M1551.1 285.1h.01M985 650.2h.01M1545.2 729.7h.01M745.3 560.7h.01M894.1 198.4h.01M1264.1 216.2h.01M533.9 544.6h.01M1306 199.4h.01M1437.1 783.6h.01M1056.6 113.6h.01M991.6 526.2h.01M1325.5 439.1h.01M1365.2 763.1h.01M1011.5 763.9h.01M1048 698.5h.01M1382.2 555.6h.01M1139.4 712.5h.01M1192.2 124.3h.01M1083.2 420h.01M1199.8 543.5h.01M1535.9 666.1h.01"/>
     <defs><radialGradient id="pool"><stop offset="0" stop-color="#ff6a3a" stop-opacity=".13"/><stop offset="1" stop-color="#ff6a3a" stop-opacity="0"/></radialGradient></defs>
     <circle fill="url(#pool)" cx="1380" cy="655" r="130"/>
     <circle class="reach" cx="1380" cy="655" r="64.7"/>
@@ -159,7 +174,7 @@
 
       <div class="fig">
         <div class="fig-text">
-          <p class="fig-cap"><span class="fig-tag">Fig. 1</span> Nearest-neighbor search, sketched. The ringed point is a query; lines join it to <span data-k-text>its eight closest points</span>. The points are random, not data.</p>
+          <p class="fig-cap"><span class="fig-tag">Fig. 1</span> Nearest-neighbor search, sketched. The ringed point is a query; it is linked to <span data-k-text>its eight closest points</span>. The points are random, not data.</p>
           <p class="fig-hint" data-hint></p>
         </div>
         <div class="fig-ctl" role="group" aria-label="Figure controls" hidden>
@@ -182,7 +197,7 @@
       </div>
       <div>
         <dt>Career</dt>
-        <dd>Harvey AI, Aida, Google, Nutanix, Informatica and Expedia Group (India).</dd>
+        <dd>Harvey AI, Aida, Google, Nutanix and Expedia Group (India).</dd>
       </div>
       <div>
         <dt>Education</dt>
@@ -328,7 +343,7 @@
             <h3 class="entry-org">Harvey AI</h3>
             <p class="entry-dates"><time datetime="2026-11">Nov 2026</time><span aria-hidden="true"> – </span><span class="vh"> to </span>Present</p>
             <p class="entry-title">Member of Technical Staff<span class="vh">, </span><span class="entry-desc">Legal AI</span></p>
-            <ul class="points">
+            <ul class="points" role="list">
               <li>Lead retrieval for search over large legal document collections, from architecture through evaluation and integration with AI agents.</li>
               <li>Architect the retrieval layer: hybrid vector and full-text search, reranking, chunking and embedding strategy.</li>
               <li>Drive the evaluation methodology for retrieval on large legal corpora: benchmarks, query sets and recall analysis.</li>
@@ -340,7 +355,7 @@
             <h3 class="entry-org">Aida</h3>
             <p class="entry-dates"><time datetime="2025-08">Aug 2025</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2026-11">Nov 2026</time></p>
             <p class="entry-title">AI Lead<span class="vh">, </span><span class="entry-desc">AI sales platform</span></p>
-            <ul class="points">
+            <ul class="points" role="list">
               <li>Led the AI agent platform team, driving the architecture and rollout of its agent systems, including the multi-agent framework behind question answering and writing assistance.</li>
               <li>Led, end to end, an initiative that matches model-generated findings to recommended actions through embedding-based matching: defined the data model, embedding strategy and prompts.</li>
               <li>Set the multi-provider LLM strategy, including fallback, retries and context management, and cut cost and latency through caching and early returns.</li>
@@ -351,7 +366,7 @@
             <h3 class="entry-org">Google</h3>
             <p class="entry-dates"><time datetime="2021-08">Aug 2021</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2025-08">Aug 2025</time></p>
             <p class="entry-title">Senior Software Engineer<span class="vh">, </span><span class="entry-desc">AI agents and data modeling</span></p>
-            <ul class="points">
+            <ul class="points" role="list">
               <li>Built an AI agent that checks business documents against contract terms and flags discrepancies, and designed a human-in-the-loop system for monitoring and evaluating AI agents and generating golden datasets.</li>
               <li>Led and launched a system that generates natural-language insights from business data, and researched LLM-based natural-language interfaces for querying private, access-controlled datasets.</li>
               <li>Led and deployed a system for defining derived data fields in SQL.</li>
@@ -362,7 +377,7 @@
             <h3 class="entry-org">Nutanix</h3>
             <p class="entry-dates"><time datetime="2021-02">Feb 2021</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2021-08">Aug 2021</time></p>
             <p class="entry-title">Member of Technical Staff<span class="vh">, </span><span class="entry-desc">Private cloud infrastructure</span></p>
-            <ul class="points">
+            <ul class="points" role="list">
               <li>Worked on machine learning for infrastructure management: rightsizing under- and over-utilized virtual machines, and a hybrid of <span class="nw">k-means</span> clustering and Bayesian optimization to match machines to workloads.</li>
               <li>Helped build a platform for automating event handling through built-in and third-party actions.</li>
             </ul>
@@ -372,7 +387,7 @@
             <h3 class="entry-org">Informatica</h3>
             <p class="entry-dates"><time datetime="2020-09">Sep 2020</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2020-12">Dec 2020</time></p>
             <p class="entry-title">Data Science Intern (part-time)<span class="vh">, </span><span class="entry-desc">Enterprise data management</span></p>
-            <ul class="points">
+            <ul class="points" role="list">
               <li>Built a framework for entity matching without labeled data, using tuple embeddings and autoencoders.</li>
               <li>Prototyped matching of business terms to database schemas with string-similarity measures such as <span class="nw">TF-IDF</span>.</li>
             </ul>
@@ -382,7 +397,7 @@
             <h3 class="entry-org">Expedia Group (India)</h3>
             <p class="entry-dates"><time datetime="2017-07">Jul 2017</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2019-08">Aug 2019</time></p>
             <p class="entry-title">Software Development Engineer<span class="vh">, </span><span class="entry-desc">Online travel</span></p>
-            <ul class="points">
+            <ul class="points" role="list">
               <li>Led development of a shared configuration service and client API for configuring microservices dynamically, and helped re-architect a single application into microservices.</li>
               <li>Designed and built an algorithm for splitting refunds across payment types.</li>
             </ul>
@@ -475,12 +490,12 @@
           <li class="entry">
             <h3 class="entry-org">University of Wisconsin-Madison</h3>
             <p class="entry-dates"><time datetime="2019">2019</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2020">2020</time></p>
-            <p class="entry-title">MS, Computer Sciences<span class="vh">, </span><span class="entry-desc">GPA 4.0/4.0</span></p>
+            <p class="entry-title">MS, Computer Sciences<span class="vh">, </span><span class="entry-desc">GPA&nbsp;4.0/4.0</span></p>
           </li>
           <li class="entry">
             <h3 class="entry-org">PEC University of Technology, Chandigarh</h3>
             <p class="entry-dates"><time datetime="2013">2013</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2017">2017</time></p>
-            <p class="entry-title">BTech, Computer Science and Engineering<span class="vh">, </span><span class="entry-desc">GPA 9.13/10, with honors</span></p>
+            <p class="entry-title">BTech, Computer Science and Engineering<span class="vh">, </span><span class="entry-desc">GPA&nbsp;9.13/10, with honors</span></p>
           </li>
         </ol>
       </div>
@@ -492,10 +507,10 @@
 <!-- ========== Contact ========== -->
 <footer class="foot" id="contact" aria-labelledby="contact-heading">
   <div class="wrap sec-grid">
-    <header class="sec-head">
+    <div class="sec-head">
       <p class="sec-idx" aria-hidden="true">06</p>
       <h2 id="contact-heading">Contact</h2>
-    </header>
+    </div>
     <div class="sec-body">
       <address>
         <p class="contact-email">
