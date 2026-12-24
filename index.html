@@ -7,8 +7,7 @@
 <meta name="description" content="Jatin Arora, Member of Technical Staff at Harvey AI. AI lead with 9+ years in machine learning, AI agent systems and software engineering. Experience, focus areas and projects.">
 <meta name="author" content="Jatin Arora">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="canonical" href="https://jatinarora2409.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jatinarora2409.github.io/">
@@ -16,8 +15,32 @@
 <meta property="og:title" content="Jatin Arora: search, AI agents and machine learning">
 <meta property="og:description" content="Jatin Arora, Member of Technical Staff at Harvey AI. AI lead with 9+ years in machine learning, AI agent systems and software engineering. Experience, focus areas and projects.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='9'%20fill='%237a2c25'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Georgia,%20Times%20New%20Roman,%20serif'%20font-size='36'%20text-anchor='middle'%20fill='%23fbfaf6'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230b0c0f'/%3E%3Cpath%20d='M22%2042L46%2016M22%2042L50%2040M22%2042L27%2013'%20stroke='%23ff6a3a'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Ccircle%20cx='46'%20cy='16'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='27'%20cy='13'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='22'%20cy='42'%20r='9'%20fill='%230b0c0f'%20stroke='%23f3f1ea'%20stroke-width='4'/%3E%3C/svg%3E">
+<!-- Runs before the first paint. Nothing is fetched.
+     1. Applies a saved light or dark choice.
+     2. Marks the page as scripted, so the still drawing of the figure is not shown
+        and then swapped. If the live figure has not started after three seconds,
+        the mark is taken off and the still drawing appears. -->
+<script>
+(function () {
+  var page = document.documentElement;
+  try {
+    var saved = window.localStorage.getItem('ja-theme');
+    if (saved === 'light' || saved === 'dark') {
+      page.setAttribute('data-theme', saved);
+    }
+  } catch (error) {}
+  page.classList.add('js');
+  window.setTimeout(function () {
+    if (!page.classList.contains('has-field')) {
+      page.classList.remove('js');
+    }
+  }, 3000);
+})();
+</script>
 <link rel="stylesheet" href="styles.css">
+<!-- With scripts off there are no figure controls, so the room kept for them is given back. -->
+<noscript><style>.fig .fig-ctl[hidden], .fig .fig-hint { display: none !important; }</style></noscript>
 <!-- Structured data for search engines. It is data, not a program: nothing runs and nothing is fetched.
      If the job title or employer changes, change it here as well as in the page text. -->
 <script type="application/ld+json">
@@ -44,255 +67,466 @@
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<div class="page" id="top">
+<!-- ========== Header: name, section links, theme switch ========== -->
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="wordmark" href="#top" aria-label="Jatin Arora, back to top">
+      <svg class="mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path class="mark-links" d="M8 16 17.5 5.5M8 16 20 14.5M8 16 10 4.5"/>
+        <circle class="mark-dot" cx="17.5" cy="5.5" r="1.9"/>
+        <circle class="mark-dot" cx="20" cy="14.5" r="1.9"/>
+        <circle class="mark-dot" cx="10" cy="4.5" r="1.9"/>
+        <circle class="mark-ring" cx="8" cy="16" r="3.6"/>
+      </svg>
+      <span>Jatin Arora</span>
+    </a>
 
-<!-- ========== Name, one-line summary, contact links ========== -->
-<header class="masthead">
-  <h1>Jatin Arora</h1>
-  <p class="tagline"><span>Member of Technical Staff at Harvey AI.</span> <span>AI lead with 9+ years in machine&nbsp;learning, AI&nbsp;agent systems and software engineering.</span></p>
+    <nav class="nav" aria-label="Sections">
+      <ul role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
 
-  <ul class="profiles" role="list" aria-label="Contact and profiles">
-    <li><a href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a></li>
-    <li><a rel="me" href="https://github.com/jatinarora2409" data-print="github.com/jatinarora2409">GitHub</a></li>
-    <li><a rel="me" href="https://www.linkedin.com/in/jatinarora2409/" data-print="linkedin.com/in/jatinarora2409">LinkedIn</a></li>
-    <li><a rel="me" href="https://orcid.org/0009-0007-7610-872X" data-print="orcid.org/0009-0007-7610-872X">ORCID</a></li>
-    <li><a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2" data-print="openreview.net/profile?id=~Jatin_Arora2">OpenReview</a></li>
-  </ul>
+    <div class="head-tools">
+      <fieldset class="theme">
+        <legend class="vh">Color theme</legend>
+        <label title="Match system"><input type="radio" name="theme" value="auto" checked><span class="dot dot-auto" aria-hidden="true"></span><span class="vh">Match system</span></label>
+        <label title="Light"><input type="radio" name="theme" value="light"><span class="dot dot-light" aria-hidden="true"></span><span class="vh">Light</span></label>
+        <label title="Dark"><input type="radio" name="theme" value="dark"><span class="dot dot-dark" aria-hidden="true"></span><span class="vh">Dark</span></label>
+      </fieldset>
+
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Sections menu">
+          <ul role="list">
+            <li><a href="#about">About</a></li>
+            <li><a href="#focus">Focus</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
 </header>
-
-<!-- ========== Section index ========== -->
-<nav class="toc" aria-label="On this page">
-  <ul role="list">
-    <li><a href="#about">About</a></li>
-    <li><a href="#focus">Focus</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li class="toc-top"><a href="#top"><span aria-hidden="true">↑ </span>Top</a></li>
-  </ul>
-</nav>
 
 <main id="main" tabindex="-1">
 
-  <!-- ========== At a glance ========== -->
-  <section id="glance" class="glance" aria-labelledby="glance-heading">
-    <h2 id="glance-heading">At a glance</h2>
-    <div class="body">
-      <dl class="glance-list">
-        <div>
-          <dt>Background</dt>
-          <dd>9+ years in software, across industry and graduate study: machine learning, AI agents, search, data systems and backend engineering.</dd>
+  <!-- ========== Opening: one statement over a sketch of nearest-neighbor search ========== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <!-- The live figure is drawn here by script.js. -->
+    <canvas class="field" aria-hidden="true"></canvas>
+    <!-- The same figure, drawn still, for when scripts are off. -->
+    <svg class="field-static" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <path class="pt" stroke-width="2.8" opacity="0.4" d="M1079.3 291.8h.01M1021.1 149.9h.01M1073.9 373.2h.01M1331.6 367.6h.01M1462 409.1h.01M1490.2 544.6h.01M1445.8 218.4h.01M1172.4 154.8h.01M962.9 242.5h.01M974.2 167h.01M1487.2 646h.01M1100.1 456.8h.01M1111.7 373.3h.01M1289.8 516.1h.01M1514.9 175.4h.01M582.6 765.7h.01M1342.3 393.8h.01M1119.8 689.9h.01M1269 534.8h.01M1313.2 349.2h.01M1111.8 158.6h.01M1407.5 212h.01M968.6 216.4h.01M1076.9 347.1h.01M1361.4 488h.01M1131.3 448h.01M1126.9 181.4h.01M1482.7 252.8h.01M756.9 264.8h.01M640.1 284.6h.01M1179.8 628.1h.01M1320.8 754.9h.01M1252 719.1h.01M117.6 691.9h.01M952.3 291h.01M1479.2 458.9h.01M1426.8 530.6h.01M101.4 556.3h.01M982.8 576.2h.01M1165.5 684.9h.01M1441.4 474.7h.01M388 375.4h.01M907.1 147.8h.01M220.7 321.8h.01M1176.2 187h.01M1494.7 281.8h.01M1399.5 399.5h.01M1315.5 536h.01M1110.4 239.8h.01M1327.2 494.5h.01M384.2 457.5h.01M584.9 618.6h.01M1546.5 557.5h.01M1162.4 756.6h.01M993.3 751.5h.01M1422.2 447h.01M1195.3 371.7h.01M1109.2 57.7h.01M512.2 288.1h.01M1147.1 641.5h.01M879.8 797.3h.01M1317.5 635.2h.01M361.7 324h.01M1184.8 296.7h.01M1397.2 215.3h.01M1435.7 275.4h.01M1096.1 675.3h.01M96.2 104.7h.01M925.2 217h.01M1471.9 578.8h.01M987.1 483.5h.01M1199 166.7h.01M819.2 107.4h.01M1071.9 451.1h.01M1455.3 765h.01M1390.7 349.1h.01M906.6 626h.01M1074.7 211.3h.01M985.1 328.1h.01M1144.5 729.6h.01M1358.3 167h.01M1156.3 413.8h.01M976.5 120.5h.01M1190.4 751.4h.01M893.9 679.1h.01M1250.4 748.5h.01M893.3 389.5h.01M1268.7 653h.01M965.7 485h.01M987.7 199.2h.01M1217.7 133h.01M1103.2 478.1h.01M255.7 81.3h.01M756.4 83.9h.01M346.4 529.8h.01M1562.3 572.7h.01M1522.4 616h.01M381 653.8h.01M1440.2 114.9h.01"/>
+    <path class="pt" stroke-width="4.1" opacity="0.6" d="M896 584.8h.01M1417.9 316.8h.01M564.3 494.8h.01M1151.9 355.1h.01M1031.8 319.5h.01M1214.4 106.4h.01M453.5 59.7h.01M1400.8 464.2h.01M1189.3 654.7h.01M1511.2 658.3h.01M1446.7 246h.01M1540.8 629h.01M1345.8 457.1h.01M1280.3 347.3h.01M422.2 344h.01M1177.2 220.1h.01M993.7 625.8h.01M659.1 801.6h.01M714.6 655.1h.01M948 649.3h.01M1528.1 475.5h.01M1057 205.1h.01M459.3 252.1h.01M1080.2 488.2h.01M1011.4 177.7h.01M1453.6 622.6h.01M1201.1 236.5h.01M1443 304.1h.01M94.4 442.7h.01M1539.5 494.2h.01M405.3 736.9h.01M1465 173.1h.01M1064.9 161.3h.01M493.5 499.2h.01M411.1 504.6h.01M1247.1 660.4h.01M933.4 256.1h.01M1248.9 498.6h.01M246.3 185h.01M1314 471h.01M546 669.7h.01M1477.5 747.9h.01M1152.7 795.2h.01M1272.1 671.5h.01M1417.3 244.7h.01M1518.5 426.5h.01M955.1 549.6h.01M1414.2 739.2h.01M995.1 150.1h.01M647.2 333.5h.01M1393 257.6h.01M1272.7 167.9h.01M940.7 189.7h.01M150.7 75.8h.01M704.1 707.8h.01M1226.5 389.2h.01M1342 561.1h.01M158.2 354.3h.01M1450.9 656.1h.01M977 123h.01M93.4 197.4h.01M1548.2 519.9h.01M1480.4 364.7h.01M1069.4 509.1h.01M1232.9 175.4h.01M1202.7 681.9h.01M1264 443.1h.01M244.9 382.5h.01M1130.3 516.8h.01M1259.7 137h.01M827 494.1h.01M652.4 163.9h.01M1154.5 200.5h.01M1530.3 760.8h.01M1269.4 568.1h.01M1209.5 710.4h.01M990.8 288.8h.01M1195 427.1h.01M801.5 403h.01M387.5 417.9h.01M1556 435.6h.01M1317.9 285.2h.01M1204.3 618.4h.01M709.7 125.7h.01M1463.9 718.3h.01M874.8 638.8h.01M1083.7 142.6h.01M617.4 76.7h.01M1383 428.8h.01M1432.4 406.8h.01M52.7 802h.01M1320.9 315h.01M1197.5 719.1h.01M1173.9 391.5h.01"/>
+    <path class="pt" stroke-width="5.6" opacity="0.86" d="M1514.8 392.2h.01M1439.8 725.3h.01M1295.5 452.1h.01M1256.6 368.6h.01M166 264.2h.01M428.6 604.2h.01M1290.7 707.3h.01M1314.9 344.3h.01M938.5 554.3h.01M1288.8 485.8h.01M1155.2 318h.01M1118.1 412.5h.01M1422.5 148.1h.01M346.6 720.6h.01M1487.7 711.3h.01M1504.7 487h.01M447.2 817.2h.01M1044.8 668.7h.01M1557.9 475.3h.01M804.9 651.5h.01M946.5 588.9h.01M1492.2 581.7h.01M1021.6 215.5h.01M1050.1 254.5h.01M1176.8 480.3h.01M292.9 110.6h.01M594.5 450.1h.01M82.8 257.6h.01M1449.4 335.7h.01M1392.1 488.6h.01M1234.4 479.2h.01M1010.6 271.9h.01M1311.8 224.3h.01M1229.2 203.1h.01M294 479.4h.01M971.2 164.7h.01M202.6 498.7h.01M1201 199.9h.01M1228.5 678h.01M1566.4 239.6h.01M1459.7 682.4h.01M527.3 324.8h.01M960.7 621h.01M1192.6 93h.01M904.7 593.8h.01M1012.7 245.5h.01M932.8 687.4h.01M1507.7 518.7h.01M1433.3 186.6h.01M1035.2 592.5h.01M1260.7 317.7h.01M830.7 711.5h.01M111 741.9h.01M67.9 842h.01M257 231.7h.01M1496.8 690.5h.01M1025.6 636.1h.01M1551.1 285.1h.01M985 650.2h.01M1545.2 729.7h.01M745.3 560.7h.01M894.1 198.4h.01M1264.1 216.2h.01M533.9 544.6h.01M1306 199.4h.01M1437.1 783.6h.01M1056.6 113.6h.01M991.6 526.2h.01M1325.5 439.1h.01M1365.2 763.1h.01M1011.5 763.9h.01M1048 698.5h.01M1382.2 555.6h.01M1139.4 712.5h.01M275.3 643.2h.01M1192.2 124.3h.01M1083.2 420h.01M1199.8 543.5h.01M1535.9 666.1h.01"/>
+    <defs><radialGradient id="pool"><stop offset="0" stop-color="#ff6a3a" stop-opacity=".13"/><stop offset="1" stop-color="#ff6a3a" stop-opacity="0"/></radialGradient></defs>
+    <circle fill="url(#pool)" cx="1380" cy="655" r="130"/>
+    <circle class="reach" cx="1380" cy="655" r="64.7"/>
+    <path class="link" d="M1373 664.7L1370.4 668.3M1368.8 650.8L1355.5 645.8M1391.8 657.2L1416 661.8M1389.5 662.3L1416.8 683.3M1380.1 643L1380.2 605.2M1371.4 663.4L1344.3 690.1M1370.6 662.5L1330.5 694.5M1379.3 667L1376 719.6"/>
+    <g class="halo"><circle cx="1370.4" cy="668.3" r="9.2"/><circle cx="1355.5" cy="645.8" r="9.2"/><circle cx="1416" cy="661.8" r="9.2"/><circle cx="1416.8" cy="683.3" r="9.2"/><circle cx="1380.2" cy="605.2" r="9.2"/><circle cx="1344.3" cy="690.1" r="9.2"/><circle cx="1330.5" cy="694.5" r="9.2"/><circle cx="1376" cy="719.6" r="9.2"/></g>
+    <g class="lit"><circle cx="1370.4" cy="668.3" r="3.6"/><circle cx="1355.5" cy="645.8" r="3.6"/><circle cx="1416" cy="661.8" r="3.6"/><circle cx="1416.8" cy="683.3" r="4.4"/><circle cx="1380.2" cy="605.2" r="4.4"/><circle cx="1344.3" cy="690.1" r="3"/><circle cx="1330.5" cy="694.5" r="3"/><circle cx="1376" cy="719.6" r="3.6"/></g>
+    <g text-anchor="middle"><text x="1361" y="685.2">1</text><text x="1340.5" y="644.1">2</text><text x="1431.7" y="668.8">3</text><text x="1429.4" y="697">4</text><text x="1380.3" y="593.2">5</text><text x="1332.9" y="705.3">6</text><text x="1318" y="708.4">7</text><text x="1375" y="739.6">8</text></g>
+    <circle class="ring" cx="1380" cy="655" r="11"/>
+    <circle class="lit" cx="1380" cy="655" r="3.3"/>
+    <path class="tick" d="M1364.5 655h-5.5M1395.5 655h5.5M1380 639.5v-5.5M1380 670.5v5.5"/>
+    <text x="1399" y="640">query</text>
+    </svg>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span class="l">Jatin Arora builds</span> <span class="l"><span class="hl">retrieval systems</span></span> <span class="l">and the <span class="hl">AI agents</span></span> <span class="l">that use them.</span></h1>
+        <p class="lede">Member of Technical Staff at Harvey AI. AI lead with 9+ years in machine&nbsp;learning, AI&nbsp;agent systems and software engineering.</p>
+
+        <ul class="profiles" role="list" aria-label="Contact and profiles">
+          <li><a class="mail" href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a></li>
+          <li><a rel="me" href="https://github.com/jatinarora2409" data-print="github.com/jatinarora2409">GitHub</a></li>
+          <li><a rel="me" href="https://www.linkedin.com/in/jatinarora2409/" data-print="linkedin.com/in/jatinarora2409">LinkedIn</a></li>
+          <li><a rel="me" href="https://orcid.org/0009-0007-7610-872X" data-print="orcid.org/0009-0007-7610-872X">ORCID</a></li>
+          <li><a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2" data-print="openreview.net/profile?id=~Jatin_Arora2">OpenReview</a></li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true"></div>
+
+      <div class="fig">
+        <div class="fig-text">
+          <p class="fig-cap"><span class="fig-tag">Fig. 1</span> Nearest-neighbor search, sketched. The ringed point is a query; lines join it to <span data-k-text>its eight closest points</span>. The points are random, not data.</p>
+          <p class="fig-hint" data-hint></p>
         </div>
-        <div>
-          <dt>Education</dt>
-          <dd>MS in Computer Sciences, University of <span class="nw">Wisconsin-Madison</span>.</dd>
+        <div class="fig-ctl" role="group" aria-label="Figure controls" hidden>
+          <button type="button" class="ctl" data-k="-1" aria-label="Fewer neighbors"><span aria-hidden="true">&minus;</span></button>
+          <output class="k-out">k = 8</output>
+          <button type="button" class="ctl" data-k="1" aria-label="More neighbors"><span aria-hidden="true">+</span></button>
+          <button type="button" class="ctl ctl-play" data-play>Pause</button>
         </div>
-      </dl>
+      </div>
     </div>
   </section>
 
+  <!-- ========== At a glance ========== -->
+  <section class="glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="vh">At a glance</h2>
+    <dl class="wrap glance-grid">
+      <div>
+        <dt>Background</dt>
+        <dd><strong>9+ years</strong> in software, across industry and graduate study: machine learning, AI agents, search, data systems and backend engineering.</dd>
+      </div>
+      <div>
+        <dt>Career</dt>
+        <dd>Harvey AI, Aida, Google, Nutanix, Informatica and Expedia Group (India).</dd>
+      </div>
+      <div>
+        <dt>Education</dt>
+        <dd>MS in Computer Sciences, University of <span class="nw">Wisconsin-Madison</span>.</dd>
+      </div>
+    </dl>
+  </section>
+
   <!-- ========== About ========== -->
-  <section id="about" aria-labelledby="about-heading">
-    <h2 id="about-heading">About</h2>
-    <div class="body prose">
-      <p>I am a Member of Technical Staff at Harvey AI, a legal AI company, where I lead retrieval for search over large legal document collections. I architect the retrieval layer, drive the evaluation methodology and shape how AI agents use search. My role also covers the behavior and architecture of the AI assistant.</p>
-      <p>Before joining Harvey AI, I was AI Lead at Aida, an AI sales platform, where I led the team building its AI agent systems. Before that I was a Senior Software Engineer at Google, where I built AI agents, designed human-in-the-loop evaluation, and led natural-language insight and data modeling systems to launch. I hold an MS in Computer Sciences from the University of Wisconsin-Madison.</p>
+  <section id="about" class="sec" aria-labelledby="about-heading">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <p class="sec-idx" aria-hidden="true">01</p>
+        <h2 id="about-heading">About</h2>
+      </header>
+      <div class="sec-body prose">
+        <p class="lead">I am a Member of Technical Staff at Harvey AI, a legal AI company, where I lead retrieval for search over large legal document collections. I architect the retrieval layer, drive the evaluation methodology and shape how AI agents use search. My role also covers the behavior and architecture of the AI assistant.</p>
+        <p>Before joining Harvey AI, I was AI Lead at Aida, an AI sales platform, where I led the team building its AI agent systems. Before that I was a Senior Software Engineer at Google, where I built AI agents, designed human-in-the-loop evaluation, and led natural-language insight and data modeling systems to launch. I hold an MS in Computer Sciences from the University of <span class="nw">Wisconsin-Madison</span>.</p>
+      </div>
     </div>
   </section>
 
   <!-- ========== Focus areas ========== -->
-  <section id="focus" aria-labelledby="focus-heading">
-    <h2 id="focus-heading">Focus areas</h2>
-    <div class="body">
-      <ul class="focus" role="list">
-        <li>AI agents<span class="vh">:</span> <span class="detail">agent and assistant architecture, tool design and multi-agent frameworks</span></li>
-        <li>Information retrieval<span class="vh">:</span> <span class="detail">retrieval architecture, hybrid search and ranking</span></li>
-        <li>Vector embeddings<span class="vh">:</span> <span class="detail">embedding strategy, vector search and embedding-based matching</span></li>
-        <li>Evaluation of AI systems<span class="vh">:</span> <span class="detail">retrieval benchmarks, agent evaluation and human-in-the-loop review</span></li>
-        <li>Software design and engineering<span class="vh">:</span> <span class="detail">system design, data modeling and large-scale backends</span></li>
-      </ul>
+  <section id="focus" class="sec" aria-labelledby="focus-heading">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <p class="sec-idx" aria-hidden="true">02</p>
+        <h2 id="focus-heading">Focus areas</h2>
+        <p class="sec-intro">The areas I work in, and the parts of each.</p>
+      </header>
+      <div class="sec-body">
+        <ul class="focus" role="list">
+
+          <li class="card">
+            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+              <path d="M28 48 78 24M28 48 78 72M78 24 130 12M78 24 130 36M78 72 130 60M78 72 130 84"/>
+              <path class="a" d="M28 48 78 24 130 36"/>
+              <circle class="n" cx="78" cy="72" r="6"/>
+              <rect class="n" x="124" y="6" width="12" height="12" rx="2.5"/>
+              <rect class="n" x="124" y="54" width="12" height="12" rx="2.5"/>
+              <rect class="n" x="124" y="78" width="12" height="12" rx="2.5"/>
+              <circle class="n a" cx="78" cy="24" r="6"/>
+              <rect class="n a" x="124" y="30" width="12" height="12" rx="2.5"/>
+              <circle class="n a" cx="28" cy="48" r="9"/>
+              <circle class="af" cx="28" cy="48" r="3"/>
+            </svg>
+            <h3>AI agents</h3>
+            <ul class="parts" role="list">
+              <li>Agent and assistant architecture</li>
+              <li>Tool design</li>
+              <li>Multi-agent frameworks</li>
+            </ul>
+          </li>
+
+          <li class="card">
+            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+              <circle class="f" cx="14" cy="16" r="2"/><circle class="f" cx="14" cy="26" r="2"/><circle class="f" cx="14" cy="36" r="2"/>
+              <path d="M22 16H50M22 26H44M22 36H38"/>
+              <rect class="f" x="12" y="58" width="4" height="4"/><rect class="f" x="12" y="68" width="4" height="4"/><rect class="f" x="12" y="78" width="4" height="4"/>
+              <path d="M22 60H48M22 70H42M22 80H36"/>
+              <path class="d" d="M56 26C74 26 70 48 88 48M56 70C74 70 70 48 88 48"/>
+              <path class="bar a" d="M100 20H150"/>
+              <path class="bar" d="M100 34H140M100 48H130M100 62H121M100 76H113"/>
+            </svg>
+            <h3>Information retrieval</h3>
+            <ul class="parts" role="list">
+              <li>Retrieval architecture</li>
+              <li>Hybrid search</li>
+              <li>Ranking</li>
+            </ul>
+          </li>
+
+          <li class="card">
+            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+              <g class="cells">
+                <rect class="af" x="12" y="10" width="10" height="10" opacity=".95"/><rect class="af" x="26" y="10" width="10" height="10" opacity=".3"/><rect class="af" x="40" y="10" width="10" height="10" opacity=".65"/><rect class="af" x="54" y="10" width="10" height="10" opacity=".2"/><rect class="af" x="68" y="10" width="10" height="10" opacity=".85"/><rect class="af" x="82" y="10" width="10" height="10" opacity=".45"/><rect class="af" x="96" y="10" width="10" height="10" opacity=".25"/><rect class="af" x="110" y="10" width="10" height="10" opacity=".75"/><rect class="af" x="124" y="10" width="10" height="10" opacity=".55"/>
+                <rect class="f" x="12" y="32" width="10" height="10" opacity=".3"/><rect class="f" x="26" y="32" width="10" height="10" opacity=".7"/><rect class="f" x="40" y="32" width="10" height="10" opacity=".2"/><rect class="f" x="54" y="32" width="10" height="10" opacity=".85"/><rect class="f" x="68" y="32" width="10" height="10" opacity=".15"/><rect class="f" x="82" y="32" width="10" height="10" opacity=".6"/><rect class="f" x="96" y="32" width="10" height="10" opacity=".9"/><rect class="f" x="110" y="32" width="10" height="10" opacity=".25"/><rect class="f" x="124" y="32" width="10" height="10" opacity=".45"/>
+                <rect class="af" x="12" y="54" width="10" height="10" opacity=".9"/><rect class="af" x="26" y="54" width="10" height="10" opacity=".35"/><rect class="af" x="40" y="54" width="10" height="10" opacity=".6"/><rect class="af" x="54" y="54" width="10" height="10" opacity=".25"/><rect class="af" x="68" y="54" width="10" height="10" opacity=".8"/><rect class="af" x="82" y="54" width="10" height="10" opacity=".5"/><rect class="af" x="96" y="54" width="10" height="10" opacity=".2"/><rect class="af" x="110" y="54" width="10" height="10" opacity=".7"/><rect class="af" x="124" y="54" width="10" height="10" opacity=".55"/>
+                <rect class="f" x="12" y="76" width="10" height="10" opacity=".5"/><rect class="f" x="26" y="76" width="10" height="10" opacity=".15"/><rect class="f" x="40" y="76" width="10" height="10" opacity=".8"/><rect class="f" x="54" y="76" width="10" height="10" opacity=".4"/><rect class="f" x="68" y="76" width="10" height="10" opacity=".3"/><rect class="f" x="82" y="76" width="10" height="10" opacity=".9"/><rect class="f" x="96" y="76" width="10" height="10" opacity=".6"/><rect class="f" x="110" y="76" width="10" height="10" opacity=".2"/><rect class="f" x="124" y="76" width="10" height="10" opacity=".7"/>
+              </g>
+              <path class="a" d="M140 15H148V59H140"/>
+            </svg>
+            <h3>Vector embeddings</h3>
+            <ul class="parts" role="list">
+              <li>Embedding strategy</li>
+              <li>Vector search</li>
+              <li>Embedding-based matching</li>
+            </ul>
+          </li>
+
+          <li class="card">
+            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+              <path d="M20 8V82H152"/>
+              <path d="M46 82V86M72 82V86M98 82V86M124 82V86M150 82V86M16 26H20M16 44H20M16 62H20"/>
+              <path class="d" d="M62.500 36.250V82M20 36.250H62.500"/>
+              <path class="a" d="M20 82C40 40 70 24 150 18"/>
+              <circle class="af" cx="62.500" cy="36.250" r="4"/>
+            </svg>
+            <h3>Evaluation of AI&nbsp;systems</h3>
+            <ul class="parts" role="list">
+              <li>Retrieval benchmarks</li>
+              <li>Agent evaluation</li>
+              <li>Human-in-the-loop review</li>
+            </ul>
+          </li>
+
+          <li class="card">
+            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+              <path d="M35 28V42M125 28V42M80 54V64"/>
+              <path class="a" d="M80 28V42"/>
+              <rect class="n" x="18" y="8" width="34" height="20" rx="3"/>
+              <rect class="n a" x="63" y="8" width="34" height="20" rx="3"/>
+              <rect class="n" x="108" y="8" width="34" height="20" rx="3"/>
+              <rect class="n" x="18" y="42" width="124" height="12" rx="3"/>
+              <path class="n" d="M58 69V85A22 5 0 0 0 102 85V69"/>
+              <ellipse class="n" cx="80" cy="69" rx="22" ry="5"/>
+            </svg>
+            <h3>Software design and engineering</h3>
+            <ul class="parts" role="list">
+              <li>System design</li>
+              <li>Data modeling</li>
+              <li>Large-scale backends</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- ========== Experience ========== -->
-  <section id="experience" aria-labelledby="experience-heading">
-    <h2 id="experience-heading">Experience</h2>
-    <div class="body">
+  <section id="experience" class="sec" aria-labelledby="experience-heading">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <p class="sec-idx" aria-hidden="true">03</p>
+        <h2 id="experience-heading">Experience</h2>
+        <p class="sec-intro">Most recent first.</p>
+      </header>
+      <div class="sec-body">
+        <ol class="timeline" role="list">
 
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">Harvey AI</h3>
-          <p class="role-dates"><time datetime="2026-11">Nov 2026</time><span aria-hidden="true"> – </span><span class="vh"> to </span>Present</p>
-          <p class="role-title">Member of Technical Staff<span class="vh">, </span><span class="role-desc">Legal AI</span></p>
-        </header>
-        <ul class="points">
-          <li>Lead retrieval for search over large legal document collections, from architecture through evaluation and integration with AI agents.</li>
-          <li>Architect the retrieval layer: hybrid vector and full-text search, reranking, chunking and embedding strategy.</li>
-          <li>Drive the evaluation methodology for retrieval on large legal corpora: benchmarks, query sets and recall analysis.</li>
-          <li>Shape the behavior and architecture of the AI assistant.</li>
-        </ul>
-      </article>
+          <li class="entry is-now">
+            <h3 class="entry-org">Harvey AI</h3>
+            <p class="entry-dates"><time datetime="2026-11">Nov 2026</time><span aria-hidden="true"> – </span><span class="vh"> to </span>Present</p>
+            <p class="entry-title">Member of Technical Staff<span class="vh">, </span><span class="entry-desc">Legal AI</span></p>
+            <ul class="points">
+              <li>Lead retrieval for search over large legal document collections, from architecture through evaluation and integration with AI agents.</li>
+              <li>Architect the retrieval layer: hybrid vector and full-text search, reranking, chunking and embedding strategy.</li>
+              <li>Drive the evaluation methodology for retrieval on large legal corpora: benchmarks, query sets and recall analysis.</li>
+              <li>Shape the behavior and architecture of the AI assistant.</li>
+            </ul>
+          </li>
 
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">Aida</h3>
-          <p class="role-dates"><time datetime="2025-08">Aug 2025</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2026-11">Nov 2026</time></p>
-          <p class="role-title">AI Lead<span class="vh">, </span><span class="role-desc">AI sales platform</span></p>
-        </header>
-        <ul class="points">
-          <li>Led the AI agent platform team, driving the architecture and rollout of its agent systems, including the multi-agent framework behind question answering and writing assistance.</li>
-          <li>Led, end to end, an initiative that matches model-generated findings to recommended actions through embedding-based matching: defined the data model, embedding strategy and prompts.</li>
-          <li>Set the multi-provider LLM strategy, including fallback, retries and context management, and cut cost and latency through caching and early returns.</li>
-        </ul>
-      </article>
+          <li class="entry">
+            <h3 class="entry-org">Aida</h3>
+            <p class="entry-dates"><time datetime="2025-08">Aug 2025</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2026-11">Nov 2026</time></p>
+            <p class="entry-title">AI Lead<span class="vh">, </span><span class="entry-desc">AI sales platform</span></p>
+            <ul class="points">
+              <li>Led the AI agent platform team, driving the architecture and rollout of its agent systems, including the multi-agent framework behind question answering and writing assistance.</li>
+              <li>Led, end to end, an initiative that matches model-generated findings to recommended actions through embedding-based matching: defined the data model, embedding strategy and prompts.</li>
+              <li>Set the multi-provider LLM strategy, including fallback, retries and context management, and cut cost and latency through caching and early returns.</li>
+            </ul>
+          </li>
 
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">Google</h3>
-          <p class="role-dates"><time datetime="2021-08">Aug 2021</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2025-08">Aug 2025</time></p>
-          <p class="role-title">Senior Software Engineer<span class="vh">, </span><span class="role-desc">AI agents and data modeling</span></p>
-        </header>
-        <ul class="points">
-          <li>Built an AI agent that checks business documents against contract terms and flags discrepancies, and designed a human-in-the-loop system for monitoring and evaluating AI agents and generating golden datasets.</li>
-          <li>Led and launched a system that generates natural-language insights from business data, and researched LLM-based natural-language interfaces for querying private, access-controlled datasets.</li>
-          <li>Led and deployed a system for defining derived data fields in SQL.</li>
-        </ul>
-      </article>
+          <li class="entry">
+            <h3 class="entry-org">Google</h3>
+            <p class="entry-dates"><time datetime="2021-08">Aug 2021</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2025-08">Aug 2025</time></p>
+            <p class="entry-title">Senior Software Engineer<span class="vh">, </span><span class="entry-desc">AI agents and data modeling</span></p>
+            <ul class="points">
+              <li>Built an AI agent that checks business documents against contract terms and flags discrepancies, and designed a human-in-the-loop system for monitoring and evaluating AI agents and generating golden datasets.</li>
+              <li>Led and launched a system that generates natural-language insights from business data, and researched LLM-based natural-language interfaces for querying private, access-controlled datasets.</li>
+              <li>Led and deployed a system for defining derived data fields in SQL.</li>
+            </ul>
+          </li>
 
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">Nutanix</h3>
-          <p class="role-dates"><time datetime="2021-02">Feb 2021</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2021-08">Aug 2021</time></p>
-          <p class="role-title">Member of Technical Staff<span class="vh">, </span><span class="role-desc">Private cloud infrastructure</span></p>
-        </header>
-        <ul class="points">
-          <li>Worked on machine learning for infrastructure management: rightsizing under- and over-utilized virtual machines, and a hybrid of <span class="nw">k-means</span> clustering and Bayesian optimization to match machines to workloads.</li>
-          <li>Helped build a platform for automating event handling through built-in and third-party actions.</li>
-        </ul>
-      </article>
+          <li class="entry">
+            <h3 class="entry-org">Nutanix</h3>
+            <p class="entry-dates"><time datetime="2021-02">Feb 2021</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2021-08">Aug 2021</time></p>
+            <p class="entry-title">Member of Technical Staff<span class="vh">, </span><span class="entry-desc">Private cloud infrastructure</span></p>
+            <ul class="points">
+              <li>Worked on machine learning for infrastructure management: rightsizing under- and over-utilized virtual machines, and a hybrid of <span class="nw">k-means</span> clustering and Bayesian optimization to match machines to workloads.</li>
+              <li>Helped build a platform for automating event handling through built-in and third-party actions.</li>
+            </ul>
+          </li>
 
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">Informatica</h3>
-          <p class="role-dates"><time datetime="2020-09">Sep 2020</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2020-12">Dec 2020</time></p>
-          <p class="role-title">Data Science Intern (part-time)<span class="vh">, </span><span class="role-desc">Enterprise data management</span></p>
-        </header>
-        <ul class="points">
-          <li>Built a framework for entity matching without labeled data, using tuple embeddings and autoencoders.</li>
-          <li>Prototyped matching of business terms to database schemas with string-similarity measures such as <span class="nw">TF-IDF</span>.</li>
-        </ul>
-      </article>
+          <li class="entry">
+            <h3 class="entry-org">Informatica</h3>
+            <p class="entry-dates"><time datetime="2020-09">Sep 2020</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2020-12">Dec 2020</time></p>
+            <p class="entry-title">Data Science Intern (part-time)<span class="vh">, </span><span class="entry-desc">Enterprise data management</span></p>
+            <ul class="points">
+              <li>Built a framework for entity matching without labeled data, using tuple embeddings and autoencoders.</li>
+              <li>Prototyped matching of business terms to database schemas with string-similarity measures such as <span class="nw">TF-IDF</span>.</li>
+            </ul>
+          </li>
 
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">Expedia Group (India)</h3>
-          <p class="role-dates"><time datetime="2017-07">Jul 2017</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2019-08">Aug 2019</time></p>
-          <p class="role-title">Software Development Engineer<span class="vh">, </span><span class="role-desc">Online travel</span></p>
-        </header>
-        <ul class="points">
-          <li>Led development of a shared configuration service and client API for configuring microservices dynamically, and helped re-architect a single application into microservices.</li>
-          <li>Designed and built an algorithm for splitting refunds across payment types.</li>
-        </ul>
-      </article>
+          <li class="entry">
+            <h3 class="entry-org">Expedia Group (India)</h3>
+            <p class="entry-dates"><time datetime="2017-07">Jul 2017</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2019-08">Aug 2019</time></p>
+            <p class="entry-title">Software Development Engineer<span class="vh">, </span><span class="entry-desc">Online travel</span></p>
+            <ul class="points">
+              <li>Led development of a shared configuration service and client API for configuring microservices dynamically, and helped re-architect a single application into microservices.</li>
+              <li>Designed and built an algorithm for splitting refunds across payment types.</li>
+            </ul>
+          </li>
 
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- ========== Projects ========== -->
-  <section id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Projects</h2>
-    <div class="body">
+  <section id="projects" class="sec" aria-labelledby="projects-heading">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <p class="sec-idx" aria-hidden="true">04</p>
+        <h2 id="projects-heading">Projects</h2>
+        <p class="sec-intro">Graduate and undergraduate work.</p>
+      </header>
+      <div class="sec-body">
 
-      <h3 class="kicker">Code on GitHub</h3>
+        <h3 class="kicker">Code on GitHub</h3>
 
-      <article class="project">
-        <h4 class="project-title"><a href="https://github.com/jatinarora2409/DeepFake_Recogonization" data-print="github.com/jatinarora2409/DeepFake_Recogonization">Detecting deepfake videos</a></h4>
-        <p class="project-meta">Graduate computer vision project, done as a team<span class="vh">,</span> <span aria-hidden="true">·</span> Python<span class="vh">,</span> <span aria-hidden="true">·</span> 2020</p>
-        <p class="project-text">Uses faces cropped from FaceForensics video frames. The README compares a small CNN, a CNN plus LSTM over frame sequences, Laplacian-filter features, and pre-trained InceptionV3, Xception and FaceNet feature extractors with dense layers, and reports results and failure cases.</p>
-      </article>
+        <div class="projects">
+          <article class="card project">
+            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+              <rect class="n" x="12" y="10" width="28" height="36" rx="3"/>
+              <rect class="n" x="46" y="10" width="28" height="36" rx="3"/>
+              <rect class="n a" x="80" y="10" width="28" height="36" rx="3"/>
+              <rect class="n" x="114" y="10" width="28" height="36" rx="3"/>
+              <circle cx="26" cy="24" r="5"/><path d="M17 40A9 8 0 0 1 35 40"/>
+              <circle cx="60" cy="24" r="5"/><path d="M51 40A9 8 0 0 1 69 40"/>
+              <circle class="a" cx="94" cy="24" r="5"/><path class="a" d="M85 40A9 8 0 0 1 103 40"/>
+              <circle cx="128" cy="24" r="5"/><path d="M119 40A9 8 0 0 1 137 40"/>
+              <path class="d" d="M26 46V70M60 46V70M94 46V70M128 46V70"/>
+              <path d="M26 74H128M128 74 150 74M145 70 150 74 145 78"/>
+              <circle class="f" cx="26" cy="74" r="2.5"/><circle class="f" cx="60" cy="74" r="2.5"/><circle class="af" cx="94" cy="74" r="3"/><circle class="f" cx="128" cy="74" r="2.5"/>
+            </svg>
+            <h4 class="project-title"><a href="https://github.com/jatinarora2409/DeepFake_Recogonization" data-print="github.com/jatinarora2409/DeepFake_Recogonization">Detecting deepfake videos</a></h4>
+            <p class="project-meta">Graduate computer vision project, done as a team<span class="vh">,</span> <span aria-hidden="true">·</span> Python<span class="vh">,</span> <span aria-hidden="true">·</span> 2020</p>
+            <p class="project-text">Uses faces cropped from FaceForensics video frames. The README compares a small CNN, a CNN plus LSTM over frame sequences, Laplacian-filter features, and pre-trained InceptionV3, Xception and FaceNet feature extractors with dense layers, and reports results and failure cases.</p>
+          </article>
 
-      <article class="project">
-        <h4 class="project-title"><a href="https://github.com/jatinarora2409/darts" data-print="github.com/jatinarora2409/darts">Neural architecture search for image denoising, with a model-compression step</a></h4>
-        <p class="project-meta">Graduate project, done as a team<span class="vh">,</span> <span aria-hidden="true">·</span> Python<span class="vh">,</span> <span aria-hidden="true">·</span> 2020<span class="vh">,</span> <span class="project-note">A fork that builds on the open-source DARTS code</span></p>
-        <p class="project-text">Adapts DARTS neural architecture search from image classification to image denoising: a loader for paired noisy and clean smartphone images (SIDD), a searched denoising cell trained with a mean-squared-error loss, and a deep-compression-style step (pruning, weight sharing, Huffman coding) applied to the result.</p>
-      </article>
+          <article class="card project">
+            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
+              <path class="d" d="M22 48C40 6 84 6 102 48M22 48C50 104 114 104 142 48"/>
+              <path class="a" d="M22 48H62M62 48H102M62 48C80 86 124 86 142 48"/>
+              <path class="d" d="M102 48H142"/>
+              <circle class="n" cx="22" cy="48" r="7"/>
+              <circle class="n a" cx="62" cy="48" r="7"/>
+              <circle class="n" cx="102" cy="48" r="7"/>
+              <circle class="n a" cx="142" cy="48" r="7"/>
+              <circle class="af" cx="142" cy="48" r="2.5"/>
+            </svg>
+            <h4 class="project-title"><a href="https://github.com/jatinarora2409/darts" data-print="github.com/jatinarora2409/darts">Neural architecture search for image denoising, with a model-compression step</a></h4>
+            <p class="project-meta">Graduate project, done as a team<span class="vh">,</span> <span aria-hidden="true">·</span> Python<span class="vh">,</span> <span aria-hidden="true">·</span> 2020<span class="vh">,</span> <span class="project-note">A fork that builds on the open-source DARTS code</span></p>
+            <p class="project-text">Adapts DARTS neural architecture search from image classification to image denoising: a loader for paired noisy and clean smartphone images (SIDD), a searched denoising cell trained with a mean-squared-error loss, and a deep-compression-style step (pruning, weight sharing, Huffman coding) applied to the result.</p>
+          </article>
+        </div>
 
-      <h3 class="kicker">Other academic projects</h3>
+        <h3 class="kicker">Other academic projects</h3>
 
-      <ul class="dated" role="list">
-        <li>
-          <div class="dated-what">Entity matching using deep learning<span class="vh">, </span><span class="dated-note">Under Prof. AnHai Doan</span></div>
-          <div class="dated-when">2019<span aria-hidden="true"> – </span><span class="vh"> to </span>2020</div>
-        </li>
-        <li>
-          <div class="dated-what">Analysis of approximate data streaming algorithms<span class="vh">, </span><span class="dated-note">Under Prof. Paris Koutris</span></div>
-          <div class="dated-when">2019</div>
-        </li>
-        <li>
-          <div class="dated-what">Search engine as a service<span class="vh">, </span><span class="dated-note">Undergraduate capstone project, under Dr. Rajesh Bhatia</span></div>
-          <div class="dated-when">2016</div>
-        </li>
-      </ul>
+        <ul class="ledger" role="list">
+          <li>
+            <div class="ledger-what">Entity matching using deep learning<span class="vh">, </span><span class="ledger-note">Under Prof. AnHai Doan</span></div>
+            <div class="ledger-when">2019<span aria-hidden="true"> – </span><span class="vh"> to </span>2020</div>
+          </li>
+          <li>
+            <div class="ledger-what">Analysis of approximate data streaming algorithms<span class="vh">, </span><span class="ledger-note">Under Prof. Paris Koutris</span></div>
+            <div class="ledger-when">2019</div>
+          </li>
+          <li>
+            <div class="ledger-what">Search engine as a service<span class="vh">, </span><span class="ledger-note">Undergraduate capstone project, under Dr. Rajesh Bhatia</span></div>
+            <div class="ledger-when">2016</div>
+          </li>
+        </ul>
 
+      </div>
     </div>
   </section>
 
   <!-- ========== Education ========== -->
-  <section id="education" aria-labelledby="education-heading">
-    <h2 id="education-heading">Education</h2>
-    <div class="body">
-
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">University of Wisconsin-Madison</h3>
-          <p class="role-dates"><time datetime="2019">2019</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2020">2020</time></p>
-          <p class="role-title">MS, Computer Sciences<span class="vh">, </span><span class="role-desc">GPA 4.0/4.0</span></p>
-        </header>
-      </article>
-
-      <article class="role">
-        <header class="role-head">
-          <h3 class="role-org">PEC University of Technology, Chandigarh</h3>
-          <p class="role-dates"><time datetime="2013">2013</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2017">2017</time></p>
-          <p class="role-title">BTech, Computer Science and Engineering<span class="vh">, </span><span class="role-desc">GPA 9.13/10, with honors</span></p>
-        </header>
-      </article>
-
+  <section id="education" class="sec" aria-labelledby="education-heading">
+    <div class="wrap sec-grid">
+      <header class="sec-head">
+        <p class="sec-idx" aria-hidden="true">05</p>
+        <h2 id="education-heading">Education</h2>
+      </header>
+      <div class="sec-body">
+        <ol class="timeline" role="list">
+          <li class="entry">
+            <h3 class="entry-org">University of Wisconsin-Madison</h3>
+            <p class="entry-dates"><time datetime="2019">2019</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2020">2020</time></p>
+            <p class="entry-title">MS, Computer Sciences<span class="vh">, </span><span class="entry-desc">GPA 4.0/4.0</span></p>
+          </li>
+          <li class="entry">
+            <h3 class="entry-org">PEC University of Technology, Chandigarh</h3>
+            <p class="entry-dates"><time datetime="2013">2013</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2017">2017</time></p>
+            <p class="entry-title">BTech, Computer Science and Engineering<span class="vh">, </span><span class="entry-desc">GPA 9.13/10, with honors</span></p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
 </main>
 
 <!-- ========== Contact ========== -->
-<footer class="colophon" id="contact" aria-labelledby="contact-heading">
-  <h2 id="contact-heading">Contact</h2>
-  <div class="body">
-    <address>
-      <p class="contact-email"><a href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a></p>
-      <dl class="contact-list">
-        <div>
-          <dt>GitHub</dt>
-          <dd><a rel="me" href="https://github.com/jatinarora2409">github.com/jatinarora2409</a></dd>
-        </div>
-        <div>
-          <dt>LinkedIn</dt>
-          <dd><a rel="me" href="https://www.linkedin.com/in/jatinarora2409/">linkedin.com/in/jatinarora2409</a></dd>
-        </div>
-        <div>
-          <dt>ORCID</dt>
-          <dd><a rel="me" href="https://orcid.org/0009-0007-7610-872X">orcid.org/0009-0007-7610-872X</a></dd>
-        </div>
-        <div>
-          <dt>OpenReview</dt>
-          <dd><a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2">openreview.net/profile?id=~Jatin_Arora2</a></dd>
-        </div>
-      </dl>
-    </address>
-    <p class="fine"><a href="#top">Back to top</a></p>
+<footer class="foot" id="contact" aria-labelledby="contact-heading">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <p class="sec-idx" aria-hidden="true">06</p>
+      <h2 id="contact-heading">Contact</h2>
+    </header>
+    <div class="sec-body">
+      <address>
+        <p class="contact-email">
+          <a href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a>
+          <button type="button" class="ctl copy" data-copy="jatinarora2409@gmail.com" aria-label="Copy email address" hidden>Copy</button>
+          <span class="vh" role="status" data-copy-status></span>
+        </p>
+        <dl class="contact-list">
+          <div>
+            <dt>GitHub</dt>
+            <dd><a rel="me" href="https://github.com/jatinarora2409">github.com/jatinarora2409</a></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a rel="me" href="https://www.linkedin.com/in/jatinarora2409/">linkedin.com/in/jatinarora2409</a></dd>
+          </div>
+          <div>
+            <dt>ORCID</dt>
+            <dd><a rel="me" href="https://orcid.org/0009-0007-7610-872X">orcid.org/0009-0007-7610-872X</a></dd>
+          </div>
+          <div>
+            <dt>OpenReview</dt>
+            <dd><a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2">openreview.net/profile?id=~Jatin_Arora2</a></dd>
+          </div>
+        </dl>
+      </address>
+      <p class="fine"><a href="#top">Back to top</a><span aria-hidden="true"> · </span><span>This page uses no trackers and makes no external requests.</span></p>
+    </div>
   </div>
 </footer>
 
-</div>
+<script src="script.js"></script>
 </body>
 </html>
