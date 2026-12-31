@@ -6,7 +6,7 @@
 <title>Jatin Arora</title>
 <meta name="description" content="Jatin Arora works on AI agents, agentic search and information retrieval systems. Experience, research interests, academic projects and references.">
 <meta name="author" content="Jatin Arora">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://jatinarora2409.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jatinarora2409.github.io/">
@@ -17,7 +17,9 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
+<!-- The number after the question mark makes browsers fetch the stylesheet again.
+     Raise it whenever styles.css changes. -->
+<link rel="stylesheet" href="styles.css?v=5">
 <!-- Structured data for search engines. It is data, not a program: nothing runs and nothing is fetched.
      If the job title or employer changes, change it here as well as in the page text. -->
 <script type="application/ld+json">
@@ -43,119 +45,131 @@
 </script>
 </head>
 <body id="top">
-<main>
 
-<!-- ========== Name, field, links and photo ========== -->
-<header class="intro">
-  <div class="intro-text">
-    <h1>Jatin Arora</h1>
-    <p class="field">AI agents, agentic search and information retrieval systems</p>
-    <p class="role">Member of Technical Staff, <a href="https://www.harvey.ai/">Harvey AI</a></p>
-    <p class="links">
-      <a href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a><br>
-      <a rel="me" href="https://github.com/jatinarora2409">GitHub</a> /
-      <a rel="me" href="https://www.linkedin.com/in/jatinarora2409/">LinkedIn</a> /
-      <a rel="me" href="https://orcid.org/0009-0007-7610-872X">ORCID</a> /
-      <a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2">OpenReview</a>
-    </p>
+<!-- ========== Top bar: name and section links ========== -->
+<nav class="top" aria-label="Sections">
+  <div class="nav-inner">
+    <h1 class="brand"><a href="#top">Jatin Arora</a></h1>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#interests">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#references">References</a>
+    </div>
   </div>
-  <img class="photo" src="photo.jpg" width="400" height="400" alt="Portrait of Jatin Arora">
-</header>
-
-<nav aria-label="Sections">
-  <a href="#about">About</a> /
-  <a href="#experience">Experience</a> /
-  <a href="#interests">Research interests</a> /
-  <a href="#projects">Academic projects</a> /
-  <a href="#education">Education</a> /
-  <a href="#references">References</a>
 </nav>
 
-<!-- ========== About ========== -->
-<section id="about" aria-labelledby="about-heading">
-  <h2 id="about-heading">About</h2>
-<p>I work on AI agents, agentic search and information retrieval systems. I am interested in how an agent should search, how to build the retrieval system underneath it, and how to measure whether it found the right passages in large collections of long documents.</p>
-<p>At <a href="https://www.harvey.ai/">Harvey AI</a> I lead retrieval over large collections of legal documents, from the architecture through the evaluation, with benchmarks, query sets and recall analysis. My role also covers AI agents, and assistant behavior and architecture. Before that, at <a href="https://getaida.com/">Aida</a>, I led the team responsible for AI agent systems and drove the design and launch of its multi-agent framework. At <a href="https://about.google/">Google</a> I built an agentic system to review contracts and their corresponding invoices, with humans in the loop.</p>
-<p>I hold an MS in Computer Sciences from the <a href="https://www.cs.wisc.edu/">University of Wisconsin-Madison</a>, where I worked on entity matching with deep learning under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>.</p>
-<p>I am glad to hear from people working on agentic search or retrieval evaluation, and I am available to review in these areas. <a href="mailto:jatinarora2409@gmail.com">Email</a> is the best way to reach me.</p>
-</section>
+<main class="content">
 
-<!-- ========== Experience ========== -->
-<section id="experience" aria-labelledby="experience-heading">
-  <h2 id="experience-heading">Experience</h2>
-  <ul class="rows">
-      <li><span class="when">2026 – present</span><div><strong>Member of Technical Staff</strong>, <a href="https://www.harvey.ai/">Harvey AI</a><br>Retrieval and retrieval evaluation over large collections of legal documents. Also AI agents, and assistant behavior and architecture.</div></li>
-      <li><span class="when">2025 – 2026</span><div><strong>AI Lead</strong>, <a href="https://getaida.com/">Aida</a><br>AI agent systems, including a multi-agent framework and embedding-based matching.</div></li>
-      <li><span class="when">2021 – 2025</span><div><strong>Senior Software Engineer</strong>, <a href="https://about.google/">Google</a><br>An agentic system to review contracts and their corresponding invoices, with humans in the loop. Also methods for querying private, access-controlled data through natural-language interfaces.</div></li>
-      <li><span class="when">2021</span><div><strong>Member of Technical Staff</strong>, <a href="https://www.nutanix.com/">Nutanix</a><br>Machine learning for infrastructure management.</div></li>
-      <li><span class="when">2020</span><div><strong>Data Science Intern (part-time)</strong>, <a href="https://www.informatica.com/">Informatica</a><br>Entity matching without labeled data.</div></li>
-      <li><span class="when">2017 – 2019</span><div><strong>Software Development Engineer</strong>, <a href="https://www.expediagroup.com/">Expedia Group</a> (India)<br>Backend services.</div></li>
-  </ul>
-</section>
+  <!-- ========== Photo, field and links ========== -->
+  <header class="header">
+    <img class="photo" src="photo.jpg" width="400" height="400" alt="Portrait of Jatin Arora">
+    <div class="header-info">
+      <div class="field">AI agents, agentic search and information retrieval systems</div>
+      <div class="role">Member of Technical Staff, <a href="https://www.harvey.ai/">Harvey AI</a></div>
+      <div class="email"><a href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a></div>
+      <div class="header-links">
+        <a rel="me" href="https://github.com/jatinarora2409">GitHub</a>
+        <a rel="me" href="https://www.linkedin.com/in/jatinarora2409/">LinkedIn</a>
+        <a rel="me" href="https://orcid.org/0009-0007-7610-872X">ORCID</a>
+        <a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2">OpenReview</a>
+      </div>
+    </div>
+  </header>
 
-<!-- ========== Research interests ========== -->
-<section id="interests" aria-labelledby="interests-heading">
-  <h2 id="interests-heading">Research interests</h2>
-  <p class="intro-line">Open questions that interest me. Numbers in brackets point to the references at the end.</p>
-  <ol class="questions">
-      <li>
-        <h3>What should retrieval return when the searcher is an agent?</h3>
-        <p>In agentic search the agent decides when to search, usually writes the queries itself, reads the results and decides whether to search again <span class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>, <a href="#ref-3">3</a>]</span>. That goes beyond retrieving once and then generating an answer <span class="cite">[<a href="#ref-4">4</a>]</span>. Single-query metrics at a fixed cutoff miss most of it. What matters is whether the evidence was found somewhere across the whole sequence of searches, and at what cost in tool calls and context. I am interested in what a search tool should expose to an agent, how results can signal that nothing relevant exists, and how to evaluate a retriever by the sessions it produces.</p>
-      </li>
-      <li>
-        <h3>When does splitting a task across several agents help?</h3>
-        <p>Frameworks for multi-agent conversation make it easy to split a task across agents <span class="cite">[<a href="#ref-5">5</a>]</span>. The split also adds routing and hand-offs, and each hand-off is a place where context can be lost. A recent study catalogs the ways such systems fail <span class="cite">[<a href="#ref-6">6</a>]</span>. I am interested in which tasks gain from several agents, and which are served better by one agent with well-designed tools.</p>
-      </li>
-      <li>
-        <h3>How do you estimate recall when relevance judgments are incomplete?</h3>
-        <p>In a large collection nobody can judge every candidate for every query, so test collections rely on pooled, partial judgments <span class="cite">[<a href="#ref-7">7</a>, <a href="#ref-8">8</a>]</span>. Legal search sharpens the problem, because a missed document usually costs more than an extra one to read. Recall is a central measure of document review, and even exhaustive manual review misses many relevant documents <span class="cite">[<a href="#ref-9">9</a>]</span>. I am interested in how far sampling and partial judgments can be trusted for recall, and in how a query set built on one snapshot of a collection holds up as documents are added.</p>
-      </li>
-      <li>
-        <h3>When should the fusion of lexical and vector retrieval depend on the query?</h3>
-        <p>Full-text search with a ranking function such as BM25 <span class="cite">[<a href="#ref-10">10</a>]</span> matches exact terms, so it does well on names, citations and rare words and misses paraphrases. Dense retrieval <span class="cite">[<a href="#ref-11">11</a>]</span> generalizes over wording and can blur exact strings. Reciprocal rank fusion <span class="cite">[<a href="#ref-12">12</a>]</span> is a common default because it works on ranks alone, with no score normalization. A weighted combination of scores can do better when there are labeled queries to tune it <span class="cite">[<a href="#ref-13">13</a>]</span>. A reranker then reads the fused list <span class="cite">[<a href="#ref-14">14</a>]</span>. I am interested in when one fixed way of fusing the two is enough, when the weighting should change with the query, and how deep a reranker has to read before the gain flattens.</p>
-      </li>
-      <li>
-        <h3>What is the right unit of retrieval in a long document?</h3>
-        <p>Legal documents can run to hundreds of pages, and the passage that answers a question often depends on text far from it, such as a defined term or an earlier clause. The choice of retrieval unit changes what a retriever can find <span class="cite">[<a href="#ref-15">15</a>]</span>. A chunk indexed alone loses its context, and methods that embed a chunk together with the text around it try to keep that context <span class="cite">[<a href="#ref-16">16</a>]</span>. I am interested in how much context a chunk needs, and in what that context costs to index and to read.</p>
-      </li>
-      <li>
-        <h3>Where does embedding quality stop paying for itself?</h3>
-        <p>A larger embedding model and a higher-dimensional vector can raise recall. A larger model costs more to run when indexing, and higher-dimensional vectors cost more to store and search. Embeddings that can be truncated <span class="cite">[<a href="#ref-17">17</a>]</span>, quantization <span class="cite">[<a href="#ref-18">18</a>]</span> and approximate search <span class="cite">[<a href="#ref-19">19</a>]</span> each trade some of that recall for lower cost. Public benchmarks compare retrieval and embedding models <span class="cite">[<a href="#ref-20">20</a>, <a href="#ref-21">21</a>]</span>, and those rankings do not always carry over to a specialized domain. I am interested in how to measure these trade-offs on the target collection.</p>
-      </li>
-  </ol>
-</section>
+  <hr>
 
-<!-- ========== Academic projects ========== -->
-<section id="projects" aria-labelledby="projects-heading">
-  <h2 id="projects-heading">Academic projects</h2>
-  <p class="intro-line">Unpublished projects from my graduate and undergraduate degrees.</p>
-  <h3 class="sub">Supervised by faculty</h3>
-  <ul class="rows">
-      <li><span class="when">2019 – 2020</span><div><strong>Entity matching using deep learning</strong><br>MS project under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>, in the line of work on deep learning for entity matching <span class="cite">[<a href="#ref-22">22</a>]</span>. A part-time internship at <a href="https://www.informatica.com/">Informatica</a>, also under Prof. Doan, covered entity matching without labeled data using tuple embeddings and autoencoders.</div></li>
-      <li><span class="when">2019</span><div><strong>Analysis of approximate data streaming algorithms</strong><br>Under <a href="https://pages.cs.wisc.edu/~paris/">Prof. Paris Koutris</a>.</div></li>
-      <li><span class="when">2016</span><div><strong>Search engine as a service</strong><br>Undergraduate capstone project at <a href="https://pec.ac.in/">PEC University of Technology</a>, under <a href="https://pec.ac.in/cse/faculty/rajesh-kumar-bhatia">Dr. Rajesh Bhatia</a>.</div></li>
-  </ul>
-  <h3 class="sub">Projects with code</h3>
-  <ul class="rows">
-      <li><span class="when">2020</span><div><strong><a href="https://github.com/jatinarora2409/DeepFake_Recogonization">Detecting deepfake videos</a></strong><br>Graduate computer vision project, done as a team. Uses faces cropped from FaceForensics++ video frames <span class="cite">[<a href="#ref-23">23</a>]</span>. The README compares a small CNN, a CNN plus LSTM over frame sequences, Laplacian-filter features, and pre-trained InceptionV3 <span class="cite">[<a href="#ref-24">24</a>]</span>, Xception <span class="cite">[<a href="#ref-25">25</a>]</span> and FaceNet <span class="cite">[<a href="#ref-26">26</a>]</span> feature extractors with dense layers, and reports results and failure cases. <a href="https://github.com/jatinarora2409/DeepFake_Recogonization">Code on GitHub</a>.</div></li>
-      <li><span class="when">2020</span><div><strong><a href="https://github.com/jatinarora2409/darts">Neural architecture search for image denoising, with a model-compression step</a></strong><br>Graduate project, done as a team. A fork that builds on the open-source <a href="https://github.com/quark0/darts">DARTS code</a> <span class="cite">[<a href="#ref-27">27</a>]</span>. It adapts DARTS from image classification to image denoising: a loader for paired noisy and clean smartphone images (SIDD) <span class="cite">[<a href="#ref-28">28</a>]</span>, a searched denoising cell trained with a mean-squared-error loss, and a deep-compression-style step of pruning, weight sharing and Huffman coding <span class="cite">[<a href="#ref-29">29</a>]</span> applied to the result. <a href="https://github.com/jatinarora2409/darts">Code on GitHub</a>.</div></li>
-  </ul>
-</section>
+  <!-- ========== About ========== -->
+  <section id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    <p>I work on AI agents, agentic search and information retrieval systems. I am interested in how an agent should search, how to build the retrieval system underneath it, and how to measure whether it found the right passages in large collections of long documents.</p>
+    <p>At <a href="https://www.harvey.ai/">Harvey AI</a> I lead retrieval over large collections of legal documents, from the architecture through the evaluation, with benchmarks, query sets and recall analysis. My role also covers AI agents, and assistant behavior and architecture. Before that, at <a href="https://getaida.com/">Aida</a>, I led the team responsible for AI agent systems and drove the design and launch of its multi-agent framework. At <a href="https://about.google/">Google</a> I built an agentic system to review contracts and their corresponding invoices, with humans in the loop.</p>
+    <p>I hold an MS in Computer Sciences from the <a href="https://www.cs.wisc.edu/">University of Wisconsin-Madison</a>, where I worked on entity matching with deep learning under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>.</p>
+    <p>I am glad to hear from people working on agentic search or retrieval evaluation, and I am available to review in these areas. <a href="mailto:jatinarora2409@gmail.com">Email</a> is the best way to reach me.</p>
+  </section>
 
-<!-- ========== Education ========== -->
-<section id="education" aria-labelledby="education-heading">
-  <h2 id="education-heading">Education</h2>
-  <ul class="rows">
-      <li><span class="when">2019 – 2020</span><div><strong>MS in Computer Sciences</strong>, <a href="https://www.cs.wisc.edu/">University of Wisconsin-Madison</a><br>GPA 4.0/4.0.</div></li>
-      <li><span class="when">2013 – 2017</span><div><strong>BTech in Computer Science and Engineering</strong>, <a href="https://pec.ac.in/">PEC University of Technology</a>, Chandigarh<br>GPA 9.13/10, with honors.</div></li>
-  </ul>
-</section>
+  <hr>
 
-<!-- ========== References ========== -->
-<section id="references" aria-labelledby="references-heading">
-  <h2 id="references-heading">References</h2>
-  <p class="intro-line">Work by others that the text above points to.</p>
-  <ol class="refs">
+  <!-- ========== Experience ========== -->
+  <section id="experience" aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+    <ul class="list">
+      <li><strong>2026 – present:</strong> Member of Technical Staff, <a href="https://www.harvey.ai/">Harvey AI</a>. Retrieval and retrieval evaluation over large collections of legal documents. Also AI agents, and assistant behavior and architecture.</li>
+      <li><strong>2025 – 2026:</strong> AI Lead, <a href="https://getaida.com/">Aida</a>. AI agent systems, including a multi-agent framework and embedding-based matching.</li>
+      <li><strong>2021 – 2025:</strong> Senior Software Engineer, <a href="https://about.google/">Google</a>. An agentic system to review contracts and their corresponding invoices, with humans in the loop. Also methods for querying private, access-controlled data through natural-language interfaces.</li>
+      <li><strong>2021:</strong> Member of Technical Staff, <a href="https://www.nutanix.com/">Nutanix</a>. Machine learning for infrastructure management.</li>
+      <li><strong>2020:</strong> Data Science Intern (part-time), <a href="https://www.informatica.com/">Informatica</a>. Entity matching without labeled data.</li>
+      <li><strong>2017 – 2019:</strong> Software Development Engineer, <a href="https://www.expediagroup.com/">Expedia Group</a> (India). Backend services.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- ========== Research interests ========== -->
+  <section id="interests" aria-labelledby="interests-heading">
+    <h2 id="interests-heading">Research interests</h2>
+    <p class="note">Open questions that interest me. Numbers in brackets point to the references at the end.</p>
+    <div class="q">
+      <h3>What should retrieval return when the searcher is an agent?</h3>
+      <p>In agentic search the agent decides when to search, usually writes the queries itself, reads the results and decides whether to search again <span class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>, <a href="#ref-3">3</a>]</span>. That goes beyond retrieving once and then generating an answer <span class="cite">[<a href="#ref-4">4</a>]</span>. Single-query metrics at a fixed cutoff miss most of it. What matters is whether the evidence was found somewhere across the whole sequence of searches, and at what cost in tool calls and context. I am interested in what a search tool should expose to an agent, how results can signal that nothing relevant exists, and how to evaluate a retriever by the sessions it produces.</p>
+    </div>
+    <div class="q">
+      <h3>When does splitting a task across several agents help?</h3>
+      <p>Frameworks for multi-agent conversation make it easy to split a task across agents <span class="cite">[<a href="#ref-5">5</a>]</span>. The split also adds routing and hand-offs, and each hand-off is a place where context can be lost. A recent study catalogs the ways such systems fail <span class="cite">[<a href="#ref-6">6</a>]</span>. I am interested in which tasks gain from several agents, and which are served better by one agent with well-designed tools.</p>
+    </div>
+    <div class="q">
+      <h3>How do you estimate recall when relevance judgments are incomplete?</h3>
+      <p>In a large collection nobody can judge every candidate for every query, so test collections rely on pooled, partial judgments <span class="cite">[<a href="#ref-7">7</a>, <a href="#ref-8">8</a>]</span>. Legal search sharpens the problem, because a missed document usually costs more than an extra one to read. Recall is a central measure of document review, and even exhaustive manual review misses many relevant documents <span class="cite">[<a href="#ref-9">9</a>]</span>. I am interested in how far sampling and partial judgments can be trusted for recall, and in how a query set built on one snapshot of a collection holds up as documents are added.</p>
+    </div>
+    <div class="q">
+      <h3>When should the fusion of lexical and vector retrieval depend on the query?</h3>
+      <p>Full-text search with a ranking function such as BM25 <span class="cite">[<a href="#ref-10">10</a>]</span> matches exact terms, so it does well on names, citations and rare words and misses paraphrases. Dense retrieval <span class="cite">[<a href="#ref-11">11</a>]</span> generalizes over wording and can blur exact strings. Reciprocal rank fusion <span class="cite">[<a href="#ref-12">12</a>]</span> is a common default because it works on ranks alone, with no score normalization. A weighted combination of scores can do better when there are labeled queries to tune it <span class="cite">[<a href="#ref-13">13</a>]</span>. A reranker then reads the fused list <span class="cite">[<a href="#ref-14">14</a>]</span>. I am interested in when one fixed way of fusing the two is enough, when the weighting should change with the query, and how deep a reranker has to read before the gain flattens.</p>
+    </div>
+    <div class="q">
+      <h3>What is the right unit of retrieval in a long document?</h3>
+      <p>Legal documents can run to hundreds of pages, and the passage that answers a question often depends on text far from it, such as a defined term or an earlier clause. The choice of retrieval unit changes what a retriever can find <span class="cite">[<a href="#ref-15">15</a>]</span>. A chunk indexed alone loses its context, and methods that embed a chunk together with the text around it try to keep that context <span class="cite">[<a href="#ref-16">16</a>]</span>. I am interested in how much context a chunk needs, and in what that context costs to index and to read.</p>
+    </div>
+    <div class="q">
+      <h3>Where does embedding quality stop paying for itself?</h3>
+      <p>A larger embedding model and a higher-dimensional vector can raise recall. A larger model costs more to run when indexing, and higher-dimensional vectors cost more to store and search. Embeddings that can be truncated <span class="cite">[<a href="#ref-17">17</a>]</span>, quantization <span class="cite">[<a href="#ref-18">18</a>]</span> and approximate search <span class="cite">[<a href="#ref-19">19</a>]</span> each trade some of that recall for lower cost. Public benchmarks compare retrieval and embedding models <span class="cite">[<a href="#ref-20">20</a>, <a href="#ref-21">21</a>]</span>, and those rankings do not always carry over to a specialized domain. I am interested in how to measure these trade-offs on the target collection.</p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ========== Academic projects ========== -->
+  <section id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Academic projects</h2>
+    <p class="note">Unpublished projects from my graduate and undergraduate degrees.</p>
+    <ul class="list">
+      <li><strong>2019 – 2020:</strong> <strong>Entity matching using deep learning.</strong> MS project under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>, in the line of work on deep learning for entity matching <span class="cite">[<a href="#ref-22">22</a>]</span>. A part-time internship at <a href="https://www.informatica.com/">Informatica</a>, also under Prof. Doan, covered entity matching without labeled data using tuple embeddings and autoencoders.</li>
+      <li><strong>2019:</strong> <strong>Analysis of approximate data streaming algorithms.</strong> Under <a href="https://pages.cs.wisc.edu/~paris/">Prof. Paris Koutris</a>.</li>
+      <li><strong>2016:</strong> <strong>Search engine as a service.</strong> Undergraduate capstone project at <a href="https://pec.ac.in/">PEC University of Technology</a>, under <a href="https://pec.ac.in/cse/faculty/rajesh-kumar-bhatia">Dr. Rajesh Bhatia</a>.</li>
+      <li><strong>2020:</strong> <strong><a href="https://github.com/jatinarora2409/DeepFake_Recogonization">Detecting deepfake videos</a>.</strong> Graduate computer vision project, done as a team. Uses faces cropped from FaceForensics++ video frames <span class="cite">[<a href="#ref-23">23</a>]</span>. The README compares a small CNN, a CNN plus LSTM over frame sequences, Laplacian-filter features, and pre-trained InceptionV3 <span class="cite">[<a href="#ref-24">24</a>]</span>, Xception <span class="cite">[<a href="#ref-25">25</a>]</span> and FaceNet <span class="cite">[<a href="#ref-26">26</a>]</span> feature extractors with dense layers, and reports results and failure cases. <a href="https://github.com/jatinarora2409/DeepFake_Recogonization">Code on GitHub</a>.</li>
+      <li><strong>2020:</strong> <strong><a href="https://github.com/jatinarora2409/darts">Neural architecture search for image denoising, with a model-compression step</a>.</strong> Graduate project, done as a team. A fork that builds on the open-source <a href="https://github.com/quark0/darts">DARTS code</a> <span class="cite">[<a href="#ref-27">27</a>]</span>. It adapts DARTS from image classification to image denoising: a loader for paired noisy and clean smartphone images (SIDD) <span class="cite">[<a href="#ref-28">28</a>]</span>, a searched denoising cell trained with a mean-squared-error loss, and a deep-compression-style step of pruning, weight sharing and Huffman coding <span class="cite">[<a href="#ref-29">29</a>]</span> applied to the result. <a href="https://github.com/jatinarora2409/darts">Code on GitHub</a>.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- ========== Education ========== -->
+  <section id="education" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <ul class="list">
+      <li><strong>2019 – 2020:</strong> MS in Computer Sciences, <a href="https://www.cs.wisc.edu/">University of Wisconsin-Madison</a>. GPA 4.0/4.0.</li>
+      <li><strong>2013 – 2017:</strong> BTech in Computer Science and Engineering, <a href="https://pec.ac.in/">PEC University of Technology</a>, Chandigarh. GPA 9.13/10, with honors.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- ========== References ========== -->
+  <section id="references" aria-labelledby="references-heading">
+    <h2 id="references-heading">References</h2>
+    <p class="note">Work by others that the text above points to.</p>
+    <ol class="refs">
       <li id="ref-1">Yao et al. <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>. ICLR, 2023.</li>
       <li id="ref-2">Trivedi et al. <a href="https://aclanthology.org/2023.acl-long.557/">Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions</a>. ACL, 2023.</li>
       <li id="ref-3">Asai et al. <a href="https://arxiv.org/abs/2310.11511">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</a>. ICLR, 2024.</li>
@@ -185,8 +199,8 @@
       <li id="ref-27">Liu, Simonyan and Yang. <a href="https://arxiv.org/abs/1806.09055">DARTS: Differentiable Architecture Search</a>. ICLR, 2019.</li>
       <li id="ref-28">Abdelhamed, Lin and Brown. <a href="https://abdokamel.github.io/sidd/">A High-Quality Denoising Dataset for Smartphone Cameras</a>. CVPR, 2018.</li>
       <li id="ref-29">Han, Mao and Dally. <a href="https://arxiv.org/abs/1510.00149">Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding</a>. ICLR, 2016.</li>
-  </ol>
-</section>
+    </ol>
+  </section>
 
 </main>
 
