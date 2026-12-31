@@ -520,8 +520,8 @@ main:focus {
   /* The figure runs up behind the header. */
   margin-top: calc(-1 * var(--head));
   padding-top: var(--head);
-  min-height: clamp(34rem, calc(100vh - 5.75rem), 54rem);
-  min-height: clamp(34rem, calc(100svh - 5.75rem), 54rem);
+  min-height: clamp(27rem, calc(74vh - 4rem), 40rem);
+  min-height: clamp(27rem, calc(74svh - 4rem), 40rem);
   background: var(--space);
   color: var(--space-ink);
   overflow: hidden;
@@ -1876,4 +1876,36 @@ h2 {
   .prose p {
     break-inside: avoid;
   }
+}
+
+
+/* ---------- Research interests: questions, each with a short paragraph ---------- */
+
+.questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.questions li {
+  padding-block: 1.2rem 1.3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.questions h3 {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.14rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.questions p {
+  max-width: 40rem;
+  margin: 0.45rem 0 0;
+  color: var(--ink-soft);
+  text-wrap: pretty;
 }
