@@ -1,1911 +1,270 @@
 /*
   Jatin Arora: personal site.
-  Plain CSS. No build step, no web fonts, no external requests.
-
-  The idea: "vector space". The header, the opening figure and the footer are
-  always dark, with one bright accent. The reading sections between them
-  follow the visitor's light or dark setting.
-
-  Type: the system sans for everything; the system monospace for labels,
-  dates and figure furniture only.
+  Plain CSS, one column, no scripts, no web fonts, no external requests.
 */
-
-/* ---------- Tokens ---------- */
 
 :root {
   color-scheme: light dark;
-
-  /* The space: the same in both themes. */
-  --space: #0b0c0f;
-  --space-raised: #15171c;
-  --space-ink: #f3f1ea;
-  --space-soft: #cdcbc4;
-  --space-muted: #a5a39c;
-  --space-rule: rgba(243, 241, 234, 0.16);
-  --spark: #ff6a3a;
-
-  /* Reading sections, light. */
-  --bg: #f5f3ee;
-  --surface: #fdfcfa;
-  --ink: #14151a;
-  --ink-soft: #33353b;
-  --muted: #5b5d64;
-  --rule: #d9d5cb;
-  --accent: #b5390b;
-  --accent-wash: rgba(181, 57, 11, 0.16);
-
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    "Noto Sans", "Liberation Sans", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
-    "Liberation Mono", "DejaVu Sans Mono", monospace;
-
-  --head: 3.75rem;
-  --pad: clamp(1.25rem, 4.5vw, 3.5rem);
-  --wrap: 76rem;
+  --bg: #ffffff;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --rule: #d8dee4;
+  --link: #0b57d0;
 }
 
-/* Reading sections, dark: by system setting. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111317;
-    --surface: #181b20;
-    --ink: #eeece6;
-    --ink-soft: #d3d1ca;
-    --muted: #a5a39c;
-    --rule: #2c2f36;
-    --accent: #ff7d52;
-    --accent-wash: rgba(255, 125, 82, 0.2);
+    --bg: #15171a;
+    --ink: #e3e6ea;
+    --muted: #a3acb6;
+    --rule: #33383f;
+    --link: #8ab4f8;
   }
 }
 
-/* A choice made with the switch in the header wins over the system setting.
-   script.js records it as data-theme; the :has() half makes the switch work
-   with scripts off as well. */
-:root:is([data-theme="light"], :has(.theme input[value="light"]:checked)) {
-  color-scheme: light;
-  --bg: #f5f3ee;
-  --surface: #fdfcfa;
-  --ink: #14151a;
-  --ink-soft: #33353b;
-  --muted: #5b5d64;
-  --rule: #d9d5cb;
-  --accent: #b5390b;
-  --accent-wash: rgba(181, 57, 11, 0.16);
-}
-
-:root:is([data-theme="dark"], :has(.theme input[value="dark"]:checked)) {
-  color-scheme: dark;
-  --bg: #111317;
-  --surface: #181b20;
-  --ink: #eeece6;
-  --ink-soft: #d3d1ca;
-  --muted: #a5a39c;
-  --rule: #2c2f36;
-  --accent: #ff7d52;
-  --accent-wash: rgba(255, 125, 82, 0.2);
-}
-
-/* Readers who ask for more contrast get body ink for secondary text.
-   Repeated so that it outranks a theme chosen with the switch. */
-@media (prefers-contrast: more) {
-  :root:root:root:root:root {
-    --muted: var(--ink-soft);
-    --space-muted: var(--space-soft);
-    --rule: var(--muted);
-  }
-}
-
-/* ---------- Base ---------- */
-
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
 html {
-  /* 16px on phones, rising to 18px on wide screens; rem units follow. */
-  font-size: clamp(100%, 93% + 0.3vw, 112.5%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Jump targets and keyboard focus stay clear of the header. */
-  scroll-padding-top: calc(var(--head) - 1px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   overflow-wrap: break-word;
 }
 
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-dl,
-dd,
-address,
-fieldset {
-  margin: 0;
+main,
+footer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
-ul,
-ol,
-fieldset {
-  padding: 0;
-}
-
-fieldset {
-  border: 0;
-  min-width: 0;
-}
-
-address {
-  font-style: normal;
-}
-
-[hidden] {
-  display: none !important;
+main {
+  padding-top: 2.5rem;
 }
 
 a {
-  color: var(--accent);
-  text-decoration-line: underline;
-  text-decoration-thickness: max(1px, 0.06em);
-  text-underline-offset: 0.2em;
-}
-
-a:hover {
-  text-decoration-thickness: max(2px, 0.12em);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 3px;
-}
-
-main:focus {
-  outline: none;
-}
-
-/* Text for screen readers only. */
-.vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* A hyphenated name or term that must not break across lines. */
-.nw {
-  white-space: nowrap;
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: 0;
-  z-index: 40;
-  padding: 0.6rem 1rem;
-  background: var(--spark);
-  color: #14100c;
-  font-weight: 600;
-  border-radius: 0 0 6px 6px;
-  transform: translateY(-120%);
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-  outline-color: var(--space-ink);
-  outline-offset: -4px;
-}
-
-.wrap {
-  max-width: calc(var(--wrap) + 2 * var(--pad));
-  margin-inline: auto;
-  padding-inline: var(--pad);
-}
-
-/* Small monospace labels: the one place the second face is used. */
-.nav a,
-.menu summary,
-.menu a,
-.fig-tag,
-.ctl,
-.k-out,
-.sec-idx,
-.kicker,
-.glance-grid dt,
-.contact-list dt,
-.entry-dates,
-.ledger-when {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-/* ---------- Header ---------- */
-
-.site-head {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  height: var(--head);
-  background: rgba(11, 12, 15, 0.93);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--space-rule);
-  color: var(--space-ink);
-  -webkit-font-smoothing: antialiased;
-}
-
-.site-head :focus-visible,
-.hero :focus-visible,
-.foot :focus-visible {
-  outline-color: var(--spark);
-}
-
-.head-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  height: 100%;
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-right: auto;
-  padding-block: 0.4rem;
-  color: var(--space-ink);
-  font-size: 0.98rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  color: var(--link);
   text-decoration: none;
-  white-space: nowrap;
 }
 
-.mark {
-  flex: none;
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
 }
 
-.mark-links {
-  fill: none;
-  stroke: var(--spark);
-  stroke-width: 1.4;
-  stroke-linecap: round;
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
 
-.mark-dot {
-  fill: var(--spark);
-}
-
-.mark-ring {
-  fill: var(--space);
-  stroke: var(--space-ink);
-  stroke-width: 1.6;
-}
-
-.nav {
-  display: none;
-}
-
-.nav ul {
-  display: flex;
-  gap: 0.25rem;
-  list-style: none;
-}
-
-.nav a {
-  position: relative;
-  display: block;
-  padding: 0.55rem 0.7rem;
-  color: var(--space-soft);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0.7rem;
-  right: 0.7rem;
-  bottom: 0.3rem;
-  height: 1px;
-  background: var(--spark);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s ease;
-}
-
-.nav a:hover,
-.nav a[aria-current] {
-  color: var(--space-ink);
-}
-
-.nav a:hover::after,
-.nav a[aria-current]::after {
-  transform: scaleX(1);
-}
-
-.head-tools {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Theme switch: three small circles for match-system, light and dark. */
-.theme {
-  display: flex;
-  align-items: center;
-  padding: 0 0.15rem;
-  border: 1px solid var(--space-rule);
-  border-radius: 999px;
-}
-
-.theme label {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  cursor: pointer;
-}
-
-.theme input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
   margin: 0;
-  opacity: 0;
-  cursor: pointer;
 }
 
-.dot {
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 1.5px solid var(--space-soft);
-  border-radius: 50%;
-}
+/* ---------- Name, field, links and photo ---------- */
 
-.dot-auto {
-  background: linear-gradient(90deg, var(--space-soft) 50%, transparent 50%);
-}
-
-.dot-dark {
-  background: var(--space-soft);
-}
-
-.theme input:checked + .dot {
-  border-color: var(--spark);
-  box-shadow: 0 0 0 3px var(--space), 0 0 0 4.5px var(--spark);
-}
-
-.theme input:checked + .dot-auto {
-  background: linear-gradient(90deg, var(--spark) 50%, transparent 50%);
-}
-
-.theme input:checked + .dot-dark {
-  background: var(--spark);
-}
-
-.theme input:focus-visible + .dot {
-  outline: 2px solid var(--space-ink);
-  outline-offset: 5px;
-}
-
-/* Small screens: the section links fold into a menu that works without scripts. */
-.menu {
-  position: relative;
-}
-
-.menu summary {
-  display: block;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid var(--space-rule);
-  border-radius: 999px;
-  color: var(--space-ink);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-
-.menu summary::-webkit-details-marker {
-  display: none;
-}
-
-.menu[open] summary {
-  border-color: var(--spark);
-}
-
-.menu nav {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.6rem);
-  min-width: 12rem;
-  /* On a short screen the list scrolls inside the panel. */
-  max-height: calc(100vh - var(--head) - 1rem);
-  max-height: calc(100dvh - var(--head) - 1rem);
-  overflow-y: auto;
-  padding: 0.4rem;
-  background: var(--space-raised);
-  border: 1px solid var(--space-rule);
-  border-radius: 0.7rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-}
-
-.menu ul {
-  list-style: none;
-}
-
-.menu a {
-  display: block;
-  padding: 0.75rem 0.8rem;
-  border-radius: 0.4rem;
-  color: var(--space-ink);
-  text-decoration: none;
-}
-
-.menu a:hover {
-  background: rgba(243, 241, 234, 0.08);
-}
-
-@media (min-width: 56rem) {
-  .nav {
-    display: block;
-  }
-
-  .menu {
-    display: none;
-  }
-
-  .head-tools {
-    margin-left: 0.75rem;
-  }
-}
-
-/* Below that width the page is mostly used by touch, so the header
-   controls get larger targets. */
-@media (max-width: 55.99rem) {
-  .theme label {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .menu summary {
-    padding-block: 0.75rem;
-  }
-}
-
-/* The narrowest screens have no room for the name beside the controls.
-   The mark stays, and the link keeps its label. */
-@media (max-width: 19.5rem) {
-  .wordmark span {
-    display: none;
-  }
-}
-
-/* ---------- Opening ---------- */
-
-.hero {
-  position: relative;
-  isolation: isolate;
+.intro {
   display: flex;
-  flex-direction: column;
-  /* The figure runs up behind the header. */
-  margin-top: calc(-1 * var(--head));
-  padding-top: var(--head);
-  min-height: clamp(27rem, calc(74vh - 4rem), 40rem);
-  min-height: clamp(27rem, calc(74svh - 4rem), 40rem);
-  background: var(--space);
-  color: var(--space-ink);
-  overflow: hidden;
-  -webkit-font-smoothing: antialiased;
-  --veil-x: 62%;
-  --veil-y: 56%;
-  --fig-h: 7.5rem;
-}
-
-.field,
-.field-static {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* The still drawing is for pages without scripts. Where scripts run, the live
-   figure takes its place from the first frame, with no fade between the two. */
-.js .field-static,
-.has-field .field-static {
-  display: none;
-}
-
-.field-static .pt {
-  fill: none;
-  stroke: var(--space-ink);
-  stroke-linecap: round;
-}
-
-.field-static .lit {
-  fill: var(--spark);
-}
-
-.field-static .halo {
-  fill: var(--spark);
-  opacity: 0.16;
-}
-
-.field-static .link {
-  fill: none;
-  stroke: var(--spark);
-  stroke-opacity: 0.78;
-  stroke-width: 1.1;
-}
-
-.field-static .reach {
-  fill: none;
-  stroke: var(--spark);
-  stroke-opacity: 0.34;
-  stroke-width: 1.1;
-  stroke-dasharray: 2 6;
-}
-
-.field-static .ring {
-  fill: var(--space);
-  stroke: var(--space-ink);
-  stroke-width: 1.6;
-}
-
-.field-static .tick {
-  fill: none;
-  stroke: var(--space-ink);
-  stroke-opacity: 0.6;
-  stroke-width: 1.1;
-}
-
-.field-static text {
-  fill: var(--space-ink);
-  fill-opacity: 0.84;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-/* A veil keeps the copy legible while the field shows through it. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      0deg,
-      rgba(11, 12, 15, 0.86) 0,
-      rgba(11, 12, 15, 0.86) calc(var(--fig-h) - 1.25rem),
-      rgba(11, 12, 15, 0) calc(var(--fig-h) + 1.25rem)
-    ),
-    linear-gradient(
-      180deg,
-      rgba(11, 12, 15, 0.66) 0,
-      rgba(11, 12, 15, 0.58) calc(var(--veil-y) * 0.86),
-      rgba(11, 12, 15, 0) calc(var(--veil-y) + 2.5rem)
-    );
-}
-
-/* A ruled edge along the foot of the figure. */
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 9px;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg, rgba(243, 241, 234, 0.5) 0 1px, transparent 1px 60px) bottom / 100% 9px no-repeat,
-    repeating-linear-gradient(90deg, rgba(243, 241, 234, 0.26) 0 1px, transparent 1px 12px) bottom / 100% 5px no-repeat;
-}
-
-.hero-inner {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  width: 100%;
-}
-
-.hero-copy {
-  width: fit-content;
-  max-width: 100%;
-  padding-top: clamp(1.75rem, 5.5vh, 4rem);
-}
-
-.hero h1 {
-  /* Four short lines. The size is set so the longest line fits the screen,
-     up to 58.56px, the size the side-by-side layout starts from (6.1vw at
-     its 60rem width), so the line does not jump where the layouts meet. */
-  font-size: min(58.56px, calc((100vw - 2 * var(--pad)) / 9.7));
-  font-weight: 650;
-  line-height: 1.03;
-  letter-spacing: -0.032em;
-}
-
-.hero h1 .l {
-  display: block;
-}
-
-.hero h1 .hl {
-  color: var(--spark);
-}
-
-/* A soft dark edge keeps small type clear of anything drawn behind it. */
-.lede,
-.profiles,
-.fig-text {
-  text-shadow: 0 0 2px var(--space), 0 0 8px var(--space), 0 0 14px var(--space);
-}
-
-.lede {
-  max-width: 31rem;
-  margin-top: clamp(1.1rem, 2.4vw, 1.75rem);
-  color: var(--space-soft);
-  font-size: clamp(1.08rem, 0.98rem + 0.45vw, 1.3rem);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-.profiles {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 1.35rem;
-  margin-top: clamp(1.25rem, 2.6vw, 2rem);
-  list-style: none;
-  font-size: 0.95rem;
-}
-
-.profiles a {
-  display: inline-block;
-  padding-block: 0.45rem;
-  color: var(--space-ink);
-  text-decoration-color: rgba(243, 241, 234, 0.4);
-}
-
-.profiles a:hover {
-  text-decoration-color: var(--spark);
-}
-
-/* A small arrow marks links that leave the page. It is decoration only. */
-.profiles a[rel="me"]::after,
-.contact-list a::after {
-  /* \FE0E asks for the plain text form of the arrow, never a picture. */
-  content: "\00a0\2197\FE0E";
-  content: "\00a0\2197\FE0E" / "";
-  color: var(--spark);
-  font-family: var(--mono);
-  font-size: 0.85em;
-  font-variant-emoji: text;
-}
-
-.profiles .mail {
-  padding: 0.55rem 1rem;
-  background: var(--spark);
-  border-radius: 999px;
-  color: #14100c;
-  font-weight: 600;
-  text-decoration: none;
-  text-shadow: none;
-}
-
-.profiles .mail:hover {
-  background: #ff8257;
-}
-
-.profiles li:first-child {
-  margin-right: 0.25rem;
-}
-
-/* Room for the plot: under the copy on narrow screens, beside it on wide ones. */
-.hero-stage {
-  flex: 1 1 auto;
-  min-height: 12.5rem;
-}
-
-.fig {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
   justify-content: space-between;
-  gap: 0.9rem 2.5rem;
-  padding-block: 1rem 1.4rem;
+  gap: 1.5rem;
 }
 
-.fig-text {
-  flex: 1 1 18rem;
-  max-width: 35rem;
-  font-size: 0.82rem;
-  line-height: 1.5;
+.intro-text {
+  min-width: 0;
 }
 
-.fig-cap {
-  color: var(--space-muted);
-  text-wrap: pretty;
+h1 {
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1.2;
 }
 
-.fig-tag {
-  margin-right: 0.35em;
-  color: var(--space-ink);
+.field {
+  margin-top: 0.35rem;
+  font-size: 1.1rem;
 }
 
-/* Filled in by script.js. Its line is kept from the start, so nothing moves. */
-.fig-hint {
-  min-height: 1.5em;
-  color: var(--space-soft);
-}
-
-.fig-ctl {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-/* The controls keep their room while script.js is on its way, for the same reason. */
-.fig-ctl[hidden] {
-  display: flex !important;
-  visibility: hidden;
-}
-
-.ctl {
-  display: inline-grid;
-  place-items: center;
-  min-width: 2.5rem;
-  height: 2.5rem;
-  margin: 0;
-  padding: 0 0.75rem;
-  background: rgba(243, 241, 234, 0.06);
-  border: 1px solid var(--space-rule);
-  border-radius: 999px;
-  color: var(--space-ink);
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-@media (hover: hover) {
-  .ctl:not([aria-disabled="true"]):hover {
-    border-color: var(--spark);
-    background: rgba(255, 106, 58, 0.12);
-  }
-}
-
-/* A step button at the end of its range: dimmed, but it keeps keyboard focus. */
-.ctl[aria-disabled="true"] {
-  background: none;
-  color: rgba(243, 241, 234, 0.38);
-  cursor: default;
-}
-
-.ctl-play {
-  min-width: 4.6rem;
-  margin-left: 0.5rem;
-}
-
-.k-out {
-  min-width: 4.2rem;
-  color: var(--space-ink);
-  text-align: center;
-  text-transform: none;
-}
-
-/* Wider screens: the copy sits left and the plot has the right side.
-   script.js uses the same width to decide where the plot goes. */
-@media (min-width: 60rem) {
-  .hero-copy {
-    max-width: min(62%, 44rem);
-  }
-
-  /* On a short, wide screen the line gives way so the figure caption stays in view. */
-  .hero h1 {
-    font-size: clamp(2.75rem, min(6.1vw, 9.6vh), 5.75rem);
-  }
-
-  .hero::before {
-    background: linear-gradient(
-      90deg,
-      rgba(11, 12, 15, 0.62) 0,
-      rgba(11, 12, 15, 0.5) calc(var(--veil-x) * 0.8),
-      rgba(11, 12, 15, 0) calc(var(--veil-x) + 6rem)
-    );
-  }
-
-  .hero-stage {
-    min-height: 0.5rem;
-  }
-}
-
-/* ---------- At a glance ---------- */
-
-.glance {
-  background: var(--surface);
-  border-bottom: 1px solid var(--rule);
-}
-
-.glance-grid {
-  display: grid;
-}
-
-.glance-grid > div {
-  padding-block: 1.15rem 1.3rem;
-}
-
-.glance-grid > div + div {
-  border-top: 1px solid var(--rule);
-}
-
-.glance-grid dt {
+.role {
+  margin-top: 0.15rem;
   color: var(--muted);
 }
 
-.glance-grid dd {
-  margin-top: 0.35rem;
-  color: var(--ink-soft);
-  font-size: 0.96rem;
-  line-height: 1.5;
-  text-wrap: pretty;
+.links {
+  margin-top: 0.75rem;
 }
 
-.glance-grid strong {
-  color: var(--ink);
-  font-weight: 700;
+.photo {
+  flex: 0 0 auto;
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-@media (min-width: 52rem) {
-  .glance-grid {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-
-  .glance-grid > div {
-    padding-block: 1.5rem 1.7rem;
-  }
-
-  .glance-grid > div + div {
-    padding-left: 2rem;
-    border-top: 0;
-    border-left: 1px solid var(--rule);
-  }
-
-  .glance-grid > div:not(:last-child) {
-    padding-right: 2rem;
-  }
+nav {
+  margin-top: 1.5rem;
+  padding-block: 0.6rem;
+  border-block: 1px solid var(--rule);
+  font-size: 0.95rem;
 }
 
 /* ---------- Sections ---------- */
 
-.sec {
-  padding-block: clamp(3.25rem, 7vw, 5.75rem);
-}
-
-.sec + .sec {
-  border-top: 1px solid var(--rule);
-}
-
-.sec-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 1.75rem;
-}
-
-.sec-idx {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--accent);
-}
-
-/* A short rule after the number, like the stem of an axis label. */
-.sec-idx::after {
-  content: "";
-  width: 2.25rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.55;
+section {
+  margin-top: 2.25rem;
 }
 
 h2 {
-  margin-top: 0.55rem;
-  font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.4rem);
-  font-weight: 680;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-}
-
-.sec-intro {
-  max-width: 18rem;
-  margin-top: 0.7rem;
-  color: var(--muted);
-  font-size: 0.93rem;
-  line-height: 1.5;
-}
-
-@media (min-width: 62rem) {
-  .sec-grid {
-    grid-template-columns: 13.5rem minmax(0, 1fr);
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
-  }
-
-  /* In a long section the heading follows the reader. */
-  .sec .sec-head {
-    position: sticky;
-    top: calc(var(--head) + 2rem);
-    align-self: start;
-  }
-}
-
-.prose p {
-  max-width: 40rem;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-.prose p + p {
-  margin-top: 1.2em;
-}
-
-.prose .lead {
-  max-width: 43rem;
-  color: var(--ink);
-  font-size: clamp(1.22rem, 1.08rem + 0.7vw, 1.55rem);
-  line-height: 1.42;
-  letter-spacing: -0.012em;
-}
-
-.kicker {
-  margin-bottom: 1rem;
-  color: var(--muted);
-}
-
-* + .kicker {
-  margin-top: 2.75rem;
-}
-
-/* ---------- Cards and their glyphs ---------- */
-
-.card {
-  padding: 1.15rem 1.25rem 1.35rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 0.75rem;
-  transition: border-color 0.2s ease;
-}
-
-@media (hover: hover) {
-  .card:hover {
-    border-color: var(--accent);
-  }
-}
-
-.glyph {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: 5.6rem;
-  margin-bottom: 1.1rem;
-  color: var(--muted);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.glyph .a {
-  stroke: var(--accent);
-}
-
-.glyph .n {
-  fill: var(--surface);
-}
-
-.glyph .f {
-  fill: currentColor;
-  stroke: none;
-}
-
-.glyph .af {
-  fill: var(--accent);
-  stroke: none;
-}
-
-.glyph .d {
-  stroke-dasharray: 2 4;
-}
-
-.glyph .bar {
-  stroke-width: 5;
-}
-
-/* ---------- Focus areas ---------- */
-
-.focus {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.9rem;
-  list-style: none;
-}
-
-/* A card sets its drawing beside the text, unless told to stack below. */
-.focus > li {
-  display: grid;
-  grid-column: span 6;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto 1fr;
-  column-gap: 1rem;
-}
-
-.focus .glyph {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: center;
-  height: 4.6rem;
-  margin: 0;
-}
-
-.focus h3 {
-  grid-column: 1 / -1;
-}
-
-.focus .parts {
-  grid-column: 1;
-}
-
-.focus h3 {
-  font-size: 1.18rem;
-  font-weight: 680;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-
-.parts {
-  margin-top: 0.6rem;
-  list-style: none;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-.parts li {
-  position: relative;
-  padding-left: 1.1rem;
-}
-
-.parts li + li {
-  margin-top: 0.25rem;
-}
-
-.parts li::before {
-  content: "\2013";
-  content: "\2013" / "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--accent);
-}
-
-/* Two across: the drawing stacks above the text; the last card stays wide. */
-@media (min-width: 36rem) {
-  .focus > li:not(:last-child) {
-    display: block;
-    grid-column: span 3;
-  }
-
-  .focus > li:not(:last-child) .glyph {
-    height: 5.6rem;
-    margin-bottom: 1.1rem;
-  }
-
-  .focus > li:last-child .glyph {
-    height: 5.6rem;
-  }
-}
-
-/* Two wide cards for the two areas in the opening line, three below. */
-@media (min-width: 90rem) {
-  .focus > li:nth-child(-n + 2) {
-    display: grid;
-    column-gap: 1.25rem;
-    padding-block: 1.5rem 1.6rem;
-  }
-
-  .focus > li:nth-child(-n + 2) .glyph {
-    grid-row: 1 / span 2;
-    height: 7rem;
-    margin: 0;
-  }
-
-  .focus > li:nth-child(-n + 2) h3 {
-    grid-column: 1;
-  }
-
-  .focus > li:nth-child(n + 3) {
-    display: block;
-    grid-column: span 2;
-  }
-
-  .focus > li:last-child .glyph {
-    margin-bottom: 1.1rem;
-  }
-}
-
-/* ---------- Timeline: experience and education ---------- */
-
-.timeline {
-  list-style: none;
-}
-
-.entry {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: 0 0 2.4rem 1.7rem;
-}
-
-.entry:last-child {
-  padding-bottom: 0;
-}
-
-/* The rail and its marker. */
-.entry::before {
-  content: "";
-  position: absolute;
-  left: 0.3rem;
-  top: 0.55rem;
-  bottom: -0.55rem;
-  width: 1px;
-  background: var(--rule);
-}
-
-.entry:last-child::before {
-  content: none;
-}
-
-.entry::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.5rem;
-  width: 0.65rem;
-  height: 0.65rem;
-  background: var(--bg);
-  border: 1.5px solid var(--muted);
-  border-radius: 50%;
-}
-
-.entry.is-now::after {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-wash);
-}
-
-.entry-org {
-  font-size: 1.3rem;
-  font-weight: 680;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-}
-
-.entry-dates {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.entry.is-now .entry-dates {
-  color: var(--accent);
-}
-
-.entry-title {
-  margin-top: 0.3rem;
-  font-size: 0.98rem;
-  font-weight: 600;
-}
-
-.entry-desc {
-  display: block;
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.points {
-  max-width: 37rem;
-  margin-top: 0.8rem;
-  list-style: none;
-  color: var(--ink-soft);
-  font-size: 0.97rem;
-  line-height: 1.55;
-}
-
-.points li {
-  position: relative;
-  padding-left: 1.1rem;
-  text-wrap: pretty;
-}
-
-.points li + li {
-  margin-top: 0.5rem;
-}
-
-.points li::before {
-  content: "\2013";
-  content: "\2013" / "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--muted);
-}
-
-@media (min-width: 40rem) {
-  .entry-desc {
-    display: inline;
-  }
-
-  .entry-desc::before {
-    content: "\00a0\00a0\00b7\00a0\00a0";
-    content: "\00a0\00a0\00b7\00a0\00a0" / "";
-  }
-}
-
-/* Wider screens: dates sit left of the rail. */
-@media (min-width: 48rem) {
-  .entry {
-    --dates: 9.5rem;
-    --gap: 3.4rem;
-    grid-template-columns: var(--dates) minmax(0, 1fr);
-    column-gap: var(--gap);
-    padding-left: 0;
-  }
-
-  .entry::before {
-    left: calc(var(--dates) + var(--gap) / 2);
-  }
-
-  .entry::after {
-    left: calc(var(--dates) + var(--gap) / 2 - 0.325rem + 0.5px);
-  }
-
-  .entry-org,
-  .entry-title,
-  .points {
-    grid-column: 2;
-  }
-
-  .entry-dates {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    margin-top: 0.5rem;
-    text-align: right;
-  }
-}
-
-/* ---------- Projects ---------- */
-
-.projects {
-  display: grid;
-  gap: 0.9rem;
-}
-
-@media (min-width: 52rem) {
-  .projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.project-title {
-  font-size: 1.15rem;
-  font-weight: 680;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-
-/* A heading that is also a link: ink text, accent underline. */
-.project-title a {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
-}
-
-.project-title a:hover {
-  color: var(--accent);
-}
-
-.project-meta {
-  margin-top: 0.4rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  text-wrap: balance;
-}
-
-/* A closing remark in the meta line, set on a separate line. */
-.project-note {
-  display: block;
-}
-
-.project-text {
-  margin-top: 0.65rem;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-.ledger {
-  list-style: none;
+  padding-bottom: 0.3rem;
   border-bottom: 1px solid var(--rule);
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.3;
 }
 
-.ledger li {
+section > p {
+  margin-top: 0.9rem;
+}
+
+.intro-line {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sub {
+  margin-top: 1.4rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+/* Dated rows: experience, projects, education. */
+.rows {
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1.5rem;
-  align-items: baseline;
-  padding-block: 0.85rem;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 0.65rem;
+}
+
+.rows li + li {
   border-top: 1px solid var(--rule);
 }
 
-.ledger-what {
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.ledger-note {
-  display: block;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-
-.ledger-when {
+.when {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
-/* ---------- Contact ---------- */
-
-.foot {
-  position: relative;
-  padding-block: clamp(3.25rem, 7vw, 5.5rem) 2.5rem;
-  background: var(--space);
-  color: var(--space-ink);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* The ruled edge again, along the top. */
-.foot::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 9px;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg, rgba(243, 241, 234, 0.5) 0 1px, transparent 1px 60px) top / 100% 9px no-repeat,
-    repeating-linear-gradient(90deg, rgba(243, 241, 234, 0.26) 0 1px, transparent 1px 12px) top / 100% 5px no-repeat;
-}
-
-.foot .sec-idx {
-  color: var(--spark);
-}
-
-.foot a {
-  color: var(--space-ink);
-  text-decoration-color: rgba(243, 241, 234, 0.4);
-}
-
-.foot a:hover {
-  text-decoration-color: var(--spark);
-}
-
-.contact-email {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.1rem;
-}
-
-.contact-email a {
-  font-size: clamp(1.3rem, 0.75rem + 2.7vw, 2.7rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-  text-decoration-color: var(--spark);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-}
-
-.contact-list {
-  display: grid;
-  gap: 0;
-  margin-top: 2.25rem;
-  border-top: 1px solid var(--space-rule);
-}
-
-.contact-list > div {
-  padding-block: 0.7rem 0.6rem;
-  border-bottom: 1px solid var(--space-rule);
-}
-
-@media (min-width: 30rem) {
-  .contact-list > div {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-    column-gap: 1rem;
-    align-items: baseline;
-    padding-block: 0.6rem;
-  }
-}
-
-.contact-list dt {
-  color: var(--space-muted);
-}
-
-.contact-list dd {
-  font-size: 0.95rem;
-  overflow-wrap: anywhere;
-}
-
-.contact-list a {
-  display: inline-block;
-  padding-block: 0.2rem;
-}
-
-/* Two across only where all four addresses fit on one line each. */
-@media (min-width: 90rem) {
-  .contact-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 3rem;
-  }
-}
-
-.fine {
-  margin-top: 2.5rem;
-  color: var(--space-muted);
-  font-size: 0.85rem;
-}
-
-.fine a {
-  display: inline-block;
-  padding-block: 0.3rem;
-}
-
-/* ---------- Narrow phones ---------- */
-
-@media (max-width: 22.5rem) {
-  .ledger li {
-    display: block;
-  }
-
-  /* A smaller drawing leaves the words room to stay whole. */
-  .focus .glyph {
-    height: 3.5rem;
-  }
-
-  /* No room here for wider theme dots; they keep the taller target. */
-  .theme label {
-    width: 1.75rem;
-  }
-}
-
-/* ---------- Motion ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-/* ---------- Forced colors ---------- */
-
-/* The system palette removes shadows and backgrounds. The chosen theme dot
-   is filled by its border instead, and the opening keeps its dark palette
-   so the figure, which is drawn in fixed colors, stays visible. */
-@media (forced-colors: active) {
-  .theme input:checked + .dot {
-    border-width: 0.35rem;
-  }
-
-  .hero {
-    forced-color-adjust: none;
-  }
-}
-
-/* ---------- Print: black on white, one column ---------- */
-
-@media print {
-  @page {
-    margin: 14mm 16mm;
-  }
-
-  /* Repeated so that it outranks a theme chosen with the switch. */
-  :root:root:root:root:root {
-    --bg: #fff;
-    --surface: #fff;
-    --ink: #000;
-    --ink-soft: #111;
-    --muted: #444;
-    --rule: #bbb;
-    --accent: #000;
-    --accent-wash: transparent;
-    --space: #fff;
-    --space-ink: #000;
-    --space-soft: #111;
-    --space-muted: #444;
-    --space-rule: #bbb;
-    --spark: #000;
-  }
-
-  html {
-    font-size: 9.5pt;
-  }
-
-  body {
-    background: #fff;
-    line-height: 1.42;
-  }
-
-  .skip-link,
-  .site-head,
-  .field,
-  .field-static,
-  .hero-stage,
-  .fig,
-  .glance,
-  .glyph,
-  .sec-idx,
-  .sec-intro,
-  .foot,
-  .hero::before,
-  .hero::after {
-    display: none !important;
-  }
-
-  .wrap {
-    max-width: none;
-    padding: 0;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .hero {
-    display: block;
-    min-height: 0;
-    margin: 0;
-    padding: 0 0 0.9rem;
-    background: none;
-    color: #000;
-    overflow: visible;
-  }
-
-  .hero-copy {
-    width: auto;
-    padding: 0;
-  }
-
-  .hero h1 {
-    font-size: 2rem;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-  }
-
-  .hero h1 .l {
-    display: inline;
-  }
-
-  /* On paper there is nothing behind the small type to keep clear of, and
-     some PDF viewers draw a soft edge as a solid box over the next words. */
-  .lede,
-  .profiles {
-    text-shadow: none;
-  }
-
-  .lede {
-    max-width: none;
-    margin-top: 0.4rem;
-    font-size: 1.1rem;
-  }
-
-  .profiles {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.92rem;
-  }
-
-  /* Each label stays on one line with its address. */
-  .profiles li {
-    display: inline;
-    margin-right: 1.25rem;
-    white-space: nowrap;
-  }
-
-  .profiles li:first-child {
-    margin-right: 1.25rem;
-  }
-
-  .profiles a,
-  .profiles .mail {
-    display: inline;
-    padding: 0;
-    background: none;
-    color: #000;
-    font-weight: 400;
-  }
-
-  .profiles a::after {
-    content: none !important;
-  }
-
-  .profiles a[data-print]::after {
-    content: ": " attr(data-print) !important;
-    color: #000;
-    font-family: inherit;
-    font-size: 1em;
-  }
-
-  .sec {
-    padding-block: 0.75rem 0.85rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .sec-grid {
-    display: block;
-  }
-
-  .sec .sec-head {
-    position: static;
-  }
-
-  h2 {
-    margin: 0 0 0.45rem;
-    font-size: 1.2rem;
-  }
-
-  .prose p,
-  .prose .lead,
-  .points {
-    max-width: none;
-  }
-
-  .prose .lead {
-    font-size: 1rem;
-    line-height: 1.42;
-    letter-spacing: 0;
-    color: #111;
-  }
-
-  .prose p + p {
-    margin-top: 0.5em;
-  }
-
-  .focus,
-  .projects {
-    display: block;
-  }
-
-  .card {
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-  }
-
-  .focus > li + li,
-  .project + .project {
-    margin-top: 0.55rem;
-  }
-
-  .focus h3 {
-    font-size: 1rem;
-  }
-
-  .parts {
-    margin-top: 0.1rem;
-  }
-
-  .parts li {
-    display: inline;
-    padding-left: 0;
-  }
-
-  .parts li::before {
-    content: none;
-  }
-
-  .parts li + li::before {
-    content: "\00b7\00a0";
-    position: static;
-    color: inherit;
-  }
-
-  .entry,
-  .entry:last-child {
-    display: block;
-    padding: 0 0 0.75rem;
-  }
-
-  .entry:last-child {
-    padding-bottom: 0;
-  }
-
-  .entry::before,
-  .entry::after {
-    content: none;
-  }
-
-  .entry-org {
-    display: inline;
-    font-size: 1.08rem;
-  }
-
-  .entry-dates {
-    display: inline;
-    margin: 0 0 0 0.75rem;
-    color: #444 !important;
-    font-size: 0.8rem;
-  }
-
-  .entry-title {
-    margin-top: 0.1rem;
-  }
-
-  .entry-desc {
-    display: inline;
-  }
-
-  .points {
-    margin-top: 0.3rem;
-    line-height: 1.4;
-  }
-
-  .points li + li {
-    margin-top: 0.15rem;
-  }
-
-  .kicker {
-    margin-bottom: 0.4rem;
-  }
-
-  * + .kicker {
-    margin-top: 0.9rem;
-  }
-
-  .project-title {
-    font-size: 1.05rem;
-  }
-
-  .project-title a[data-print]::after {
-    content: "  (" attr(data-print) ")";
-    color: #444;
-    font-size: 0.82rem;
-    font-weight: 400;
-  }
-
-  .project-meta {
-    margin-top: 0.1rem;
-  }
-
-  .project-note {
-    display: inline;
-  }
-
-  .project-note::before {
-    content: "\00b7\00a0";
-  }
-
-  .project-text {
-    margin-top: 0.25rem;
-    line-height: 1.4;
-  }
-
-  .ledger {
-    border: 0;
-  }
-
-  .ledger li {
-    padding-block: 0.2rem;
-    border: 0;
-  }
-
-  .ledger-note {
-    display: inline;
-  }
-
-  .ledger-note::before {
-    content: "\00a0\00b7\00a0 ";
-  }
-
-  h2,
-  h3,
-  h4 {
-    break-after: avoid;
-  }
-
-  .entry,
-  .project,
-  .focus > li,
-  .ledger li,
-  .prose p {
-    break-inside: avoid;
-  }
-}
-
-
-/* ---------- Research interests: questions, each with a short paragraph ---------- */
-
+/* Research interests: a question, then a paragraph. */
 .questions {
-  margin: 0;
+  margin-top: 0.4rem;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--rule);
 }
 
 .questions li {
-  padding-block: 1.2rem 1.3rem;
+  padding-block: 0.8rem;
+}
+
+.questions li + li {
   border-top: 1px solid var(--rule);
 }
 
 .questions h3 {
-  max-width: 40rem;
-  margin: 0;
-  font-size: 1.14rem;
+  font-size: 1.05rem;
   font-weight: 650;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  line-height: 1.4;
 }
 
 .questions p {
-  max-width: 40rem;
-  margin: 0.45rem 0 0;
-  color: var(--ink-soft);
-  text-wrap: pretty;
+  margin-top: 0.3rem;
+}
+
+.cite {
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+
+/* References. */
+.refs {
+  margin-top: 0.6rem;
+  padding-left: 1.75rem;
+  font-size: 0.95rem;
+}
+
+.refs li {
+  padding-block: 0.2rem;
+  padding-left: 0.25rem;
+}
+
+.refs li:target {
+  background: color-mix(in srgb, var(--link) 12%, transparent);
+}
+
+footer {
+  margin-top: 3rem;
+  padding-block: 1.25rem 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 34rem) {
+  main {
+    padding-top: 1.75rem;
+  }
+
+  .intro {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .photo {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .rows li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+  }
+
+  .when {
+    font-size: 0.9rem;
+  }
+}
+
+@media print {
+  nav,
+  footer a {
+    display: none;
+  }
 }

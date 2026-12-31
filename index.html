@@ -3,59 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jatin Arora: AI agents, agentic search and information retrieval</title>
-<meta name="description" content="Jatin Arora works on AI agents, agentic search and information retrieval systems. Research interests, academic projects and background.">
+<title>Jatin Arora</title>
+<meta name="description" content="Jatin Arora works on AI agents, agentic search and information retrieval systems. Experience, research interests, academic projects and references.">
 <meta name="author" content="Jatin Arora">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b0c0f">
 <link rel="canonical" href="https://jatinarora2409.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jatinarora2409.github.io/">
 <meta property="og:site_name" content="Jatin Arora">
-<meta property="og:title" content="Jatin Arora: AI agents, agentic search and information retrieval">
-<meta property="og:description" content="Jatin Arora works on AI agents, agentic search and information retrieval systems. Research interests, academic projects and background.">
+<meta property="og:title" content="Jatin Arora">
+<meta property="og:description" content="Jatin Arora works on AI agents, agentic search and information retrieval systems. Experience, research interests, academic projects and references.">
+<meta property="og:image" content="https://jatinarora2409.github.io/photo.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230b0c0f'/%3E%3Cpath%20d='M22%2042L46%2016M22%2042L50%2040M22%2042L27%2013'%20stroke='%23ff6a3a'%20stroke-width='4'%20stroke-linecap='round'/%3E%3Ccircle%20cx='46'%20cy='16'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='27'%20cy='13'%20r='5'%20fill='%23ff6a3a'/%3E%3Ccircle%20cx='22'%20cy='42'%20r='9'%20fill='%230b0c0f'%20stroke='%23f3f1ea'%20stroke-width='4'/%3E%3C/svg%3E">
-<!-- The same mark as files, favicon.ico and this one, for browsers that do not take an SVG icon. -->
+<link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Runs before the first paint. Nothing is fetched.
-     1. Applies a saved light or dark choice.
-     2. Marks the page as scripted, so the still drawing of the figure is not shown
-        and then swapped. If the live figure has not started after three seconds,
-        the mark is taken off and the still drawing appears.
-     3. script.js keeps the theme switch in step with a saved choice. If it has not
-        done so after the same three seconds, the choice is handed to the switch,
-        which the stylesheet reads directly, so the switch still works. -->
-<script>
-(function () {
-  var page = document.documentElement;
-  try {
-    var saved = window.localStorage.getItem('ja-theme');
-    if (saved === 'light' || saved === 'dark') {
-      page.setAttribute('data-theme', saved);
-    }
-  } catch (error) {}
-  page.classList.add('js');
-  window.setTimeout(function () {
-    if (!page.classList.contains('has-field')) {
-      page.classList.remove('js');
-    }
-    var theme = page.getAttribute('data-theme');
-    var radio = theme ? document.querySelector('.theme input[value="' + theme + '"]') : null;
-    if (radio && !radio.checked && window.CSS && CSS.supports && CSS.supports('selector(:has(a))')) {
-      // A choice already made with the switch in these three seconds is kept.
-      var auto = document.querySelector('.theme input[value="auto"]');
-      if (!auto || auto.checked) {
-        radio.checked = true;
-      }
-      page.removeAttribute('data-theme');
-    }
-  }, 3000);
-})();
-</script>
 <link rel="stylesheet" href="styles.css">
-<!-- With scripts off there are no figure controls, so the room kept for them is given back. -->
-<noscript><style>.fig .fig-ctl[hidden], .fig .fig-hint { display: none !important; }</style></noscript>
 <!-- Structured data for search engines. It is data, not a program: nothing runs and nothing is fetched.
      If the job title or employer changes, change it here as well as in the page text. -->
 <script type="application/ld+json">
@@ -64,6 +26,7 @@
   "@type": "Person",
   "name": "Jatin Arora",
   "url": "https://jatinarora2409.github.io/",
+  "image": "https://jatinarora2409.github.io/photo.jpg",
   "jobTitle": "Member of Technical Staff",
   "worksFor": { "@type": "Organization", "name": "Harvey AI" },
   "alumniOf": [
@@ -80,342 +43,155 @@
 </script>
 </head>
 <body id="top">
-<a class="skip-link" href="#main">Skip to main content</a>
+<main>
 
-<!-- ========== Header: name, section links, theme switch ========== -->
-<header class="site-head">
-  <div class="wrap head-row">
-    <a class="wordmark" href="#top" aria-label="Jatin Arora, back to top">
-      <svg class="mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-        <path class="mark-links" d="M8 16 17.5 5.5M8 16 20 14.5M8 16 10 4.5"/>
-        <circle class="mark-dot" cx="17.5" cy="5.5" r="1.9"/>
-        <circle class="mark-dot" cx="20" cy="14.5" r="1.9"/>
-        <circle class="mark-dot" cx="10" cy="4.5" r="1.9"/>
-        <circle class="mark-ring" cx="8" cy="16" r="3.6"/>
-      </svg>
-      <span>Jatin Arora</span>
-    </a>
-
-    <nav class="nav" aria-label="Sections">
-      <ul role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#interests">Interests</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-
-    <div class="head-tools">
-      <fieldset class="theme">
-        <legend class="vh">Color theme</legend>
-        <label title="Match system"><input type="radio" name="theme" value="auto" checked><span class="dot dot-auto" aria-hidden="true"></span><span class="vh">Match system</span></label>
-        <label title="Light"><input type="radio" name="theme" value="light"><span class="dot dot-light" aria-hidden="true"></span><span class="vh">Light</span></label>
-        <label title="Dark"><input type="radio" name="theme" value="dark"><span class="dot dot-dark" aria-hidden="true"></span><span class="vh">Dark</span></label>
-      </fieldset>
-
-      <details class="menu">
-        <summary>Menu</summary>
-        <nav aria-label="Sections menu">
-          <ul role="list">
-            <li><a href="#about">About</a></li>
-            <li><a href="#interests">Interests</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-      </details>
-    </div>
+<!-- ========== Name, field, links and photo ========== -->
+<header class="intro">
+  <div class="intro-text">
+    <h1>Jatin Arora</h1>
+    <p class="field">AI agents, agentic search and information retrieval systems</p>
+    <p class="role">Member of Technical Staff, <a href="https://www.harvey.ai/">Harvey AI</a></p>
+    <p class="links">
+      <a href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a><br>
+      <a rel="me" href="https://github.com/jatinarora2409">GitHub</a> /
+      <a rel="me" href="https://www.linkedin.com/in/jatinarora2409/">LinkedIn</a> /
+      <a rel="me" href="https://orcid.org/0009-0007-7610-872X">ORCID</a> /
+      <a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2">OpenReview</a>
+    </p>
   </div>
+  <img class="photo" src="photo.jpg" width="400" height="400" alt="Portrait of Jatin Arora">
 </header>
 
-<main id="main" tabindex="-1">
+<nav aria-label="Sections">
+  <a href="#about">About</a> /
+  <a href="#experience">Experience</a> /
+  <a href="#interests">Research interests</a> /
+  <a href="#projects">Academic projects</a> /
+  <a href="#education">Education</a> /
+  <a href="#references">References</a>
+</nav>
 
-  <!-- ========== Opening: name and field over a sketch of nearest-neighbor search ========== -->
-  <section class="hero" aria-labelledby="hero-title">
-    <!-- The live figure is drawn here by script.js. -->
-    <canvas class="field" aria-hidden="true"></canvas>
-    <!-- The same figure, drawn still, for when scripts are off. -->
-    <svg class="field-static" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-    <path class="pt" stroke-width="2.8" opacity="0.4" d="M1079.3 291.8h.01M1021.1 149.9h.01M1073.9 373.2h.01M1331.6 367.6h.01M1462 409.1h.01M1490.2 544.6h.01M1445.8 218.4h.01M1172.4 154.8h.01M962.9 242.5h.01M974.2 167h.01M1487.2 646h.01M1100.1 456.8h.01M1111.7 373.3h.01M1289.8 516.1h.01M1514.9 175.4h.01M1342.3 393.8h.01M1119.8 689.9h.01M1269 534.8h.01M1313.2 349.2h.01M1111.8 158.6h.01M1407.5 212h.01M968.6 216.4h.01M1076.9 347.1h.01M1361.4 488h.01M1131.3 448h.01M1126.9 181.4h.01M1482.7 252.8h.01M756.9 264.8h.01M640.1 284.6h.01M1179.8 628.1h.01M1320.8 754.9h.01M1252 719.1h.01M952.3 291h.01M1479.2 458.9h.01M1426.8 530.6h.01M982.8 576.2h.01M1165.5 684.9h.01M1441.4 474.7h.01M388 375.4h.01M907.1 147.8h.01M220.7 321.8h.01M1176.2 187h.01M1494.7 281.8h.01M1399.5 399.5h.01M1315.5 536h.01M1110.4 239.8h.01M1327.2 494.5h.01M384.2 457.5h.01M1546.5 557.5h.01M1162.4 756.6h.01M993.3 751.5h.01M1422.2 447h.01M1195.3 371.7h.01M1109.2 57.7h.01M512.2 288.1h.01M1147.1 641.5h.01M879.8 797.3h.01M1317.5 635.2h.01M361.7 324h.01M1184.8 296.7h.01M1397.2 215.3h.01M1435.7 275.4h.01M1096.1 675.3h.01M96.2 104.7h.01M925.2 217h.01M1471.9 578.8h.01M987.1 483.5h.01M1199 166.7h.01M819.2 107.4h.01M1071.9 451.1h.01M1455.3 765h.01M1390.7 349.1h.01M906.6 626h.01M1074.7 211.3h.01M985.1 328.1h.01M1144.5 729.6h.01M1358.3 167h.01M1156.3 413.8h.01M976.5 120.5h.01M1190.4 751.4h.01M893.9 679.1h.01M1250.4 748.5h.01M893.3 389.5h.01M1268.7 653h.01M965.7 485h.01M987.7 199.2h.01M1217.7 133h.01M1103.2 478.1h.01M255.7 81.3h.01M756.4 83.9h.01M346.4 529.8h.01M1562.3 572.7h.01M1522.4 616h.01M1440.2 114.9h.01"/>
-    <path class="pt" stroke-width="4.1" opacity="0.6" d="M896 584.8h.01M1417.9 316.8h.01M564.3 494.8h.01M1151.9 355.1h.01M1031.8 319.5h.01M1214.4 106.4h.01M453.5 59.7h.01M1400.8 464.2h.01M1189.3 654.7h.01M1511.2 658.3h.01M1446.7 246h.01M1540.8 629h.01M1345.8 457.1h.01M1280.3 347.3h.01M422.2 344h.01M1177.2 220.1h.01M993.7 625.8h.01M714.6 655.1h.01M948 649.3h.01M1528.1 475.5h.01M1057 205.1h.01M459.3 252.1h.01M1080.2 488.2h.01M1011.4 177.7h.01M1453.6 622.6h.01M1201.1 236.5h.01M1443 304.1h.01M94.4 442.7h.01M1539.5 494.2h.01M1465 173.1h.01M1064.9 161.3h.01M493.5 499.2h.01M411.1 504.6h.01M1247.1 660.4h.01M933.4 256.1h.01M1248.9 498.6h.01M246.3 185h.01M1314 471h.01M1477.5 747.9h.01M1152.7 795.2h.01M1272.1 671.5h.01M1417.3 244.7h.01M1518.5 426.5h.01M955.1 549.6h.01M1414.2 739.2h.01M995.1 150.1h.01M647.2 333.5h.01M1393 257.6h.01M1272.7 167.9h.01M940.7 189.7h.01M150.7 75.8h.01M1226.5 389.2h.01M1342 561.1h.01M158.2 354.3h.01M1450.9 656.1h.01M977 123h.01M93.4 197.4h.01M1548.2 519.9h.01M1480.4 364.7h.01M1069.4 509.1h.01M1232.9 175.4h.01M1202.7 681.9h.01M1264 443.1h.01M244.9 382.5h.01M1130.3 516.8h.01M1259.7 137h.01M827 494.1h.01M652.4 163.9h.01M1154.5 200.5h.01M1530.3 760.8h.01M1269.4 568.1h.01M1209.5 710.4h.01M990.8 288.8h.01M1195 427.1h.01M801.5 403h.01M387.5 417.9h.01M1556 435.6h.01M1317.9 285.2h.01M1204.3 618.4h.01M709.7 125.7h.01M1463.9 718.3h.01M874.8 638.8h.01M1083.7 142.6h.01M617.4 76.7h.01M1383 428.8h.01M1432.4 406.8h.01M52.7 802h.01M1320.9 315h.01M1197.5 719.1h.01M1173.9 391.5h.01"/>
-    <path class="pt" stroke-width="5.6" opacity="0.86" d="M1514.8 392.2h.01M1439.8 725.3h.01M1295.5 452.1h.01M1256.6 368.6h.01M166 264.2h.01M1290.7 707.3h.01M1314.9 344.3h.01M938.5 554.3h.01M1288.8 485.8h.01M1155.2 318h.01M1118.1 412.5h.01M1422.5 148.1h.01M1487.7 711.3h.01M1504.7 487h.01M1044.8 668.7h.01M1557.9 475.3h.01M804.9 651.5h.01M946.5 588.9h.01M1492.2 581.7h.01M1021.6 215.5h.01M1050.1 254.5h.01M1176.8 480.3h.01M292.9 110.6h.01M594.5 450.1h.01M82.8 257.6h.01M1449.4 335.7h.01M1392.1 488.6h.01M1234.4 479.2h.01M1010.6 271.9h.01M1311.8 224.3h.01M1229.2 203.1h.01M294 479.4h.01M971.2 164.7h.01M202.6 498.7h.01M1201 199.9h.01M1228.5 678h.01M1566.4 239.6h.01M1459.7 682.4h.01M527.3 324.8h.01M960.7 621h.01M1192.6 93h.01M904.7 593.8h.01M1012.7 245.5h.01M932.8 687.4h.01M1507.7 518.7h.01M1433.3 186.6h.01M1035.2 592.5h.01M1260.7 317.7h.01M257 231.7h.01M1496.8 690.5h.01M1025.6 636.1h.01M1551.1 285.1h.01M985 650.2h.01M1545.2 729.7h.01M745.3 560.7h.01M894.1 198.4h.01M1264.1 216.2h.01M533.9 544.6h.01M1306 199.4h.01M1437.1 783.6h.01M1056.6 113.6h.01M991.6 526.2h.01M1325.5 439.1h.01M1365.2 763.1h.01M1011.5 763.9h.01M1048 698.5h.01M1382.2 555.6h.01M1139.4 712.5h.01M1192.2 124.3h.01M1083.2 420h.01M1199.8 543.5h.01M1535.9 666.1h.01"/>
-    <defs><radialGradient id="pool"><stop offset="0" stop-color="#ff6a3a" stop-opacity=".13"/><stop offset="1" stop-color="#ff6a3a" stop-opacity="0"/></radialGradient></defs>
-    <circle fill="url(#pool)" cx="1380" cy="655" r="130"/>
-    <circle class="reach" cx="1380" cy="655" r="64.7"/>
-    <path class="link" d="M1373 664.7L1370.4 668.3M1368.8 650.8L1355.5 645.8M1391.8 657.2L1416 661.8M1389.5 662.3L1416.8 683.3M1380.1 643L1380.2 605.2M1371.4 663.4L1344.3 690.1M1370.6 662.5L1330.5 694.5M1379.3 667L1376 719.6"/>
-    <g class="halo"><circle cx="1370.4" cy="668.3" r="9.2"/><circle cx="1355.5" cy="645.8" r="9.2"/><circle cx="1416" cy="661.8" r="9.2"/><circle cx="1416.8" cy="683.3" r="9.2"/><circle cx="1380.2" cy="605.2" r="9.2"/><circle cx="1344.3" cy="690.1" r="9.2"/><circle cx="1330.5" cy="694.5" r="9.2"/><circle cx="1376" cy="719.6" r="9.2"/></g>
-    <g class="lit"><circle cx="1370.4" cy="668.3" r="3.6"/><circle cx="1355.5" cy="645.8" r="3.6"/><circle cx="1416" cy="661.8" r="3.6"/><circle cx="1416.8" cy="683.3" r="4.4"/><circle cx="1380.2" cy="605.2" r="4.4"/><circle cx="1344.3" cy="690.1" r="3"/><circle cx="1330.5" cy="694.5" r="3"/><circle cx="1376" cy="719.6" r="3.6"/></g>
-    <g text-anchor="middle"><text x="1361" y="685.2">1</text><text x="1340.5" y="644.1">2</text><text x="1431.7" y="668.8">3</text><text x="1429.4" y="697">4</text><text x="1380.3" y="593.2">5</text><text x="1332.9" y="705.3">6</text><text x="1318" y="708.4">7</text><text x="1375" y="739.6">8</text></g>
-    <circle class="ring" cx="1380" cy="655" r="11"/>
-    <circle class="lit" cx="1380" cy="655" r="3.3"/>
-    <path class="tick" d="M1364.5 655h-5.5M1395.5 655h5.5M1380 639.5v-5.5M1380 670.5v5.5"/>
-    <text x="1399" y="640">query</text>
-    </svg>
+<!-- ========== About ========== -->
+<section id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">About</h2>
+<p>I work on AI agents, agentic search and information retrieval systems. I am interested in how an agent should search, how to build the retrieval system underneath it, and how to measure whether it found the right passages in large collections of long documents.</p>
+<p>At <a href="https://www.harvey.ai/">Harvey AI</a> I lead retrieval over large collections of legal documents, from the architecture through the evaluation, with benchmarks, query sets and recall analysis. My role also covers AI agents, and assistant behavior and architecture. Before that, at <a href="https://getaida.com/">Aida</a>, I led the team responsible for AI agent systems and drove the design and launch of its multi-agent framework. At <a href="https://about.google/">Google</a> I built an agentic system to review contracts and their corresponding invoices, with humans in the loop.</p>
+<p>I hold an MS in Computer Sciences from the <a href="https://www.cs.wisc.edu/">University of Wisconsin-Madison</a>, where I worked on entity matching with deep learning under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>.</p>
+<p>I am glad to hear from people working on agentic search or retrieval evaluation, and I am available to review in these areas. <a href="mailto:jatinarora2409@gmail.com">Email</a> is the best way to reach me.</p>
+</section>
 
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <h1 id="hero-title"><span class="l">Jatin Arora</span></h1>
-        <p class="lede">I work on AI&nbsp;agents, agentic search and information retrieval systems. Member of Technical Staff at Harvey&nbsp;AI.</p>
+<!-- ========== Experience ========== -->
+<section id="experience" aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+  <ul class="rows">
+      <li><span class="when">2026 – present</span><div><strong>Member of Technical Staff</strong>, <a href="https://www.harvey.ai/">Harvey AI</a><br>Retrieval and retrieval evaluation over large collections of legal documents. Also AI agents, and assistant behavior and architecture.</div></li>
+      <li><span class="when">2025 – 2026</span><div><strong>AI Lead</strong>, <a href="https://getaida.com/">Aida</a><br>AI agent systems, including a multi-agent framework and embedding-based matching.</div></li>
+      <li><span class="when">2021 – 2025</span><div><strong>Senior Software Engineer</strong>, <a href="https://about.google/">Google</a><br>An agentic system to review contracts and their corresponding invoices, with humans in the loop. Also methods for querying private, access-controlled data through natural-language interfaces.</div></li>
+      <li><span class="when">2021</span><div><strong>Member of Technical Staff</strong>, <a href="https://www.nutanix.com/">Nutanix</a><br>Machine learning for infrastructure management.</div></li>
+      <li><span class="when">2020</span><div><strong>Data Science Intern (part-time)</strong>, <a href="https://www.informatica.com/">Informatica</a><br>Entity matching without labeled data.</div></li>
+      <li><span class="when">2017 – 2019</span><div><strong>Software Development Engineer</strong>, <a href="https://www.expediagroup.com/">Expedia Group</a> (India)<br>Backend services.</div></li>
+  </ul>
+</section>
 
-        <ul class="profiles" role="list" aria-label="Contact and profiles">
-          <li><a class="mail" href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a></li>
-          <li><a rel="me" href="https://github.com/jatinarora2409" data-print="github.com/jatinarora2409">GitHub</a></li>
-          <li><a rel="me" href="https://www.linkedin.com/in/jatinarora2409/" data-print="linkedin.com/in/jatinarora2409">LinkedIn</a></li>
-          <li><a rel="me" href="https://orcid.org/0009-0007-7610-872X" data-print="orcid.org/0009-0007-7610-872X">ORCID</a></li>
-          <li><a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2" data-print="openreview.net/profile?id=~Jatin_Arora2">OpenReview</a></li>
-        </ul>
-      </div>
+<!-- ========== Research interests ========== -->
+<section id="interests" aria-labelledby="interests-heading">
+  <h2 id="interests-heading">Research interests</h2>
+  <p class="intro-line">Open questions that interest me. Numbers in brackets point to the references at the end.</p>
+  <ol class="questions">
+      <li>
+        <h3>What should retrieval return when the searcher is an agent?</h3>
+        <p>In agentic search the agent writes the queries itself, reads the results and decides whether to search again <span class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>, <a href="#ref-3">3</a>]</span>. That goes beyond retrieving once and then generating an answer <span class="cite">[<a href="#ref-4">4</a>]</span>. Single-query metrics at a fixed cutoff miss most of it. What matters is whether the evidence was found somewhere across the whole sequence of searches, and at what cost in tool calls and context. I am interested in what a search tool should expose to an agent, how results can signal that nothing relevant exists, and how to evaluate a retriever by the sessions it produces.</p>
+      </li>
+      <li>
+        <h3>When does splitting a task across several agents help?</h3>
+        <p>Frameworks for multi-agent conversation make it easy to split a task across agents <span class="cite">[<a href="#ref-5">5</a>]</span>. The split also adds routing and hand-offs, and each hand-off is a place where context can be lost. A recent study catalogs the ways such systems fail <span class="cite">[<a href="#ref-6">6</a>]</span>. I am interested in which tasks gain from several agents, and which are served better by one agent with well-designed tools.</p>
+      </li>
+      <li>
+        <h3>How do you estimate recall when relevance judgments are incomplete?</h3>
+        <p>In a large collection nobody can judge every candidate for every query, so test collections rely on pooled, partial judgments <span class="cite">[<a href="#ref-7">7</a>, <a href="#ref-8">8</a>]</span>. Legal search sharpens the problem, because a missed document usually costs more than an extra one to read, and document review is judged largely on recall <span class="cite">[<a href="#ref-9">9</a>]</span>. I am interested in how far sampling and partial judgments can be trusted for recall, and in how a query set built on one snapshot of a collection holds up as documents are added.</p>
+      </li>
+      <li>
+        <h3>When should the fusion of lexical and vector retrieval depend on the query?</h3>
+        <p>Full-text search with a ranking function such as BM25 <span class="cite">[<a href="#ref-10">10</a>]</span> matches exact terms, so it does well on names, citations and rare words and misses paraphrases. Dense retrieval <span class="cite">[<a href="#ref-11">11</a>]</span> generalizes over wording and can blur exact strings. Reciprocal rank fusion <span class="cite">[<a href="#ref-12">12</a>]</span> is a common default because it needs almost no tuning, and a weighted combination of scores can do better when there are labeled queries to tune it <span class="cite">[<a href="#ref-13">13</a>]</span>. A reranker then reads the fused list <span class="cite">[<a href="#ref-14">14</a>]</span>. I am interested in when one fixed way of fusing the two is enough, when the weighting should change with the query, and how deep a reranker has to read before the gain flattens.</p>
+      </li>
+      <li>
+        <h3>What is the right unit of retrieval in a long document?</h3>
+        <p>Legal documents can run to hundreds of pages, and the passage that answers a question often depends on text far from it, such as a defined term or an earlier clause. The choice of retrieval unit changes what a retriever can find <span class="cite">[<a href="#ref-15">15</a>]</span>. A chunk indexed alone loses its context, and methods that embed a chunk together with the text around it try to keep that context <span class="cite">[<a href="#ref-16">16</a>]</span>. I am interested in how much context a chunk needs, and in what that context costs to index and to read.</p>
+      </li>
+      <li>
+        <h3>Where does embedding quality stop paying for itself?</h3>
+        <p>A larger embedding model and a higher-dimensional vector can raise recall. A larger model costs more to run when indexing, and higher-dimensional vectors cost more to store and search. Embeddings that can be truncated <span class="cite">[<a href="#ref-17">17</a>]</span>, quantization <span class="cite">[<a href="#ref-18">18</a>]</span> and approximate search <span class="cite">[<a href="#ref-19">19</a>]</span> each trade some of that recall for lower cost. Public benchmarks rank embedding models <span class="cite">[<a href="#ref-20">20</a>, <a href="#ref-21">21</a>]</span>, and those rankings do not always carry over to a specialized domain. I am interested in how to measure these trade-offs on the target collection.</p>
+      </li>
+  </ol>
+</section>
 
-      <div class="hero-stage" aria-hidden="true"></div>
+<!-- ========== Academic projects ========== -->
+<section id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Academic projects</h2>
+  <p class="intro-line">Unpublished projects from my graduate and undergraduate degrees.</p>
+  <h3 class="sub">Supervised by faculty</h3>
+  <ul class="rows">
+      <li><span class="when">2019 – 2020</span><div><strong>Entity matching using deep learning</strong><br>MS project under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>, in the line of work on deep learning for entity matching <span class="cite">[<a href="#ref-22">22</a>]</span>. Continued in a part-time internship at <a href="https://www.informatica.com/">Informatica</a>, on entity matching without labeled data using tuple embeddings and autoencoders.</div></li>
+      <li><span class="when">2019</span><div><strong>Analysis of approximate data streaming algorithms</strong><br>Under <a href="https://pages.cs.wisc.edu/~paris/">Prof. Paris Koutris</a>.</div></li>
+      <li><span class="when">2016</span><div><strong>Search engine as a service</strong><br>Undergraduate capstone project at <a href="https://pec.ac.in/">PEC University of Technology</a>, under <a href="https://pec.ac.in/cse/faculty/rajesh-kumar-bhatia">Dr. Rajesh Bhatia</a>.</div></li>
+  </ul>
+  <h3 class="sub">Projects with code</h3>
+  <ul class="rows">
+      <li><span class="when">2020</span><div><strong><a href="https://github.com/jatinarora2409/DeepFake_Recogonization">Detecting deepfake videos</a></strong><br>Graduate computer vision project, done as a team. Uses faces cropped from FaceForensics++ video frames <span class="cite">[<a href="#ref-23">23</a>]</span>. The README compares a small CNN, a CNN plus LSTM over frame sequences, Laplacian-filter features, and pre-trained InceptionV3 <span class="cite">[<a href="#ref-24">24</a>]</span>, Xception <span class="cite">[<a href="#ref-25">25</a>]</span> and FaceNet <span class="cite">[<a href="#ref-26">26</a>]</span> feature extractors with dense layers, and reports results and failure cases. <a href="https://github.com/jatinarora2409/DeepFake_Recogonization">Code on GitHub</a>.</div></li>
+      <li><span class="when">2020</span><div><strong><a href="https://github.com/jatinarora2409/darts">Neural architecture search for image denoising, with a model-compression step</a></strong><br>Graduate project, done as a team. A fork that builds on the open-source <a href="https://github.com/quark0/darts">DARTS code</a> <span class="cite">[<a href="#ref-27">27</a>]</span>. It adapts DARTS from image classification to image denoising: a loader for paired noisy and clean smartphone images (SIDD) <span class="cite">[<a href="#ref-28">28</a>]</span>, a searched denoising cell trained with a mean-squared-error loss, and a deep-compression-style step of pruning, weight sharing and Huffman coding <span class="cite">[<a href="#ref-29">29</a>]</span> applied to the result. <a href="https://github.com/jatinarora2409/darts">Code on GitHub</a>.</div></li>
+  </ul>
+</section>
 
-      <div class="fig">
-        <div class="fig-text">
-          <p class="fig-cap"><span class="fig-tag">Fig. 1</span> Nearest-neighbor search, sketched. The ringed point is a query; it is linked to <span data-k-text>its eight closest points</span>. The points are random, not data.</p>
-          <p class="fig-hint" data-hint></p>
-        </div>
-        <div class="fig-ctl" role="group" aria-label="Figure controls" hidden>
-          <button type="button" class="ctl" data-k="-1" aria-label="Fewer neighbors"><span aria-hidden="true">&minus;</span></button>
-          <output class="k-out">k = 8</output>
-          <button type="button" class="ctl" data-k="1" aria-label="More neighbors"><span aria-hidden="true">+</span></button>
-          <button type="button" class="ctl ctl-play" data-play>Pause</button>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- ========== Education ========== -->
+<section id="education" aria-labelledby="education-heading">
+  <h2 id="education-heading">Education</h2>
+  <ul class="rows">
+      <li><span class="when">2019 – 2020</span><div><strong>MS in Computer Sciences</strong>, <a href="https://www.cs.wisc.edu/">University of Wisconsin-Madison</a><br>GPA 4.0/4.0.</div></li>
+      <li><span class="when">2013 – 2017</span><div><strong>BTech in Computer Science and Engineering</strong>, <a href="https://pec.ac.in/">PEC University of Technology</a>, Chandigarh<br>GPA 9.13/10, with honors.</div></li>
+  </ul>
+</section>
 
-  <!-- ========== About ========== -->
-  <section id="about" class="sec" aria-labelledby="about-heading">
-    <div class="wrap sec-grid">
-      <header class="sec-head">
-        <p class="sec-idx" aria-hidden="true">01</p>
-        <h2 id="about-heading">About</h2>
-      </header>
-      <div class="sec-body prose">
-        <p class="lead">I work on AI agents, agentic search and information retrieval systems. I am interested in how an agent should search, how to build the retrieval system underneath it, and how to measure whether it found the right passages in large collections of long documents.</p>
-        <p>At <a href="https://www.harvey.ai">Harvey AI</a> I lead retrieval over large collections of legal documents, from the architecture through the evaluation, with benchmarks, query sets and recall analysis. My role also covers AI agents, and assistant behavior and architecture. Before that, at Aida, I led the team responsible for AI agent systems and drove the design and launch of its multi-agent framework. At Google I built an agentic system to review contracts and their corresponding invoices, with humans in the loop.</p>
-        <p>I hold an MS in Computer Sciences from the University of <span class="nw">Wisconsin-Madison</span>, where I worked on entity matching with deep learning under Prof. AnHai Doan.</p>
-        <p>I am glad to hear from people working on agentic search or retrieval evaluation, and I am available to review in these areas.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Research interests ========== -->
-  <section id="interests" class="sec" aria-labelledby="interests-heading">
-    <div class="wrap sec-grid">
-      <header class="sec-head">
-        <p class="sec-idx" aria-hidden="true">02</p>
-        <h2 id="interests-heading">Research interests</h2>
-        <p class="sec-intro">Open questions that interest me.</p>
-      </header>
-      <div class="sec-body">
-        <ol class="questions" role="list">
-          <li>
-            <h3>What should retrieval return when the searcher is an agent?</h3>
-            <p>In agentic search the agent writes the queries itself, reads the results and decides whether to search again. Single-query metrics at a fixed cutoff miss most of that. What matters is whether the evidence was found somewhere across the whole sequence of searches, and at what cost in tool calls and context. I am interested in what a search tool should expose to an agent, how results can signal that nothing relevant exists, and how to evaluate a retriever by the sessions it produces.</p>
-          </li>
-          <li>
-            <h3>When does splitting a task across several agents help?</h3>
-            <p>A multi-agent design adds routing and hand-offs, and each hand-off is a place where context can be lost. It also adds cost and latency. I am interested in which tasks gain from several agents, and which are served better by one agent with well-designed tools.</p>
-          </li>
-          <li>
-            <h3>How do you estimate recall when relevance judgments are incomplete?</h3>
-            <p>In a large collection nobody can judge every candidate for every query, so recall has to be estimated from query sets and partial judgments. Legal search sharpens the problem, because a missed document usually costs more than an extra one to read. I am interested in how far sampling and partial judgments can be trusted for recall, and in how a query set built on one snapshot of a collection holds up as documents are added.</p>
-          </li>
-          <li>
-            <h3>When should the fusion of lexical and vector retrieval depend on the query?</h3>
-            <p>Full-text search matches exact terms, so it does well on names, citations and rare words and misses paraphrases. Embedding search generalizes over wording and can blur exact strings. I am interested in when one fixed way of fusing the two is enough, when the weighting should change with the query, and how deep a reranker has to read the fused list before the gain flattens.</p>
-          </li>
-          <li>
-            <h3>What is the right unit of retrieval in a long document?</h3>
-            <p>Legal documents can run to hundreds of pages, and the passage that answers a question often depends on text far from it, such as a defined term or an earlier clause. A chunk indexed alone loses that context, and a chunk that carries it costs more to index and to read. I am interested in how much context a chunk needs.</p>
-          </li>
-          <li>
-            <h3>Where does embedding quality stop paying for itself?</h3>
-            <p>A larger embedding model and a higher-dimensional vector can raise recall. A larger model costs more to run when indexing, and higher-dimensional vectors cost more to store and search. Truncating dimensions and quantizing vectors trade some of that recall for lower cost. I am interested in how to measure these trade-offs on the target collection.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Academic projects ========== -->
-  <section id="projects" class="sec" aria-labelledby="projects-heading">
-    <div class="wrap sec-grid">
-      <header class="sec-head">
-        <p class="sec-idx" aria-hidden="true">03</p>
-        <h2 id="projects-heading">Academic projects</h2>
-        <p class="sec-intro">Unpublished projects from my graduate and undergraduate degrees.</p>
-      </header>
-      <div class="sec-body">
-
-        <h3 class="kicker">Supervised by faculty</h3>
-
-        <ul class="ledger" role="list">
-          <li>
-            <div class="ledger-what">Entity matching using deep learning<span class="vh">, </span><span class="ledger-note">MS project under Prof. AnHai Doan. Continued in a part-time internship at Informatica, on entity matching without labeled data using tuple embeddings and autoencoders.</span></div>
-            <div class="ledger-when">2019<span aria-hidden="true"> – </span><span class="vh"> to </span>2020</div>
-          </li>
-          <li>
-            <div class="ledger-what">Analysis of approximate data streaming algorithms<span class="vh">, </span><span class="ledger-note">Under Prof. Paris Koutris</span></div>
-            <div class="ledger-when">2019</div>
-          </li>
-          <li>
-            <div class="ledger-what">Search engine as a service<span class="vh">, </span><span class="ledger-note">Undergraduate capstone project, under Dr. Rajesh Bhatia</span></div>
-            <div class="ledger-when">2016</div>
-          </li>
-        </ul>
-
-        <h3 class="kicker">Projects with code</h3>
-
-        <div class="projects">
-          <article class="card project">
-            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
-              <rect class="n" x="12" y="10" width="28" height="36" rx="3"/>
-              <rect class="n" x="46" y="10" width="28" height="36" rx="3"/>
-              <rect class="n a" x="80" y="10" width="28" height="36" rx="3"/>
-              <rect class="n" x="114" y="10" width="28" height="36" rx="3"/>
-              <circle cx="26" cy="24" r="5"/><path d="M17 40A9 8 0 0 1 35 40"/>
-              <circle cx="60" cy="24" r="5"/><path d="M51 40A9 8 0 0 1 69 40"/>
-              <circle class="a" cx="94" cy="24" r="5"/><path class="a" d="M85 40A9 8 0 0 1 103 40"/>
-              <circle cx="128" cy="24" r="5"/><path d="M119 40A9 8 0 0 1 137 40"/>
-              <path class="d" d="M26 46V70M60 46V70M94 46V70M128 46V70"/>
-              <path d="M26 74H128M128 74 150 74M145 70 150 74 145 78"/>
-              <circle class="f" cx="26" cy="74" r="2.5"/><circle class="f" cx="60" cy="74" r="2.5"/><circle class="af" cx="94" cy="74" r="3"/><circle class="f" cx="128" cy="74" r="2.5"/>
-            </svg>
-            <h4 class="project-title"><a href="https://github.com/jatinarora2409/DeepFake_Recogonization" data-print="github.com/jatinarora2409/DeepFake_Recogonization">Detecting deepfake videos</a></h4>
-            <p class="project-meta">Graduate computer vision project, done as a team<span class="vh">,</span> <span aria-hidden="true">·</span> Python<span class="vh">,</span> <span aria-hidden="true">·</span> 2020</p>
-            <p class="project-text">Uses faces cropped from FaceForensics video frames. The README compares a small CNN, a CNN plus LSTM over frame sequences, Laplacian-filter features, and pre-trained InceptionV3, Xception and FaceNet feature extractors with dense layers, and reports results and failure cases.</p>
-          </article>
-
-          <article class="card project">
-            <svg class="glyph" viewBox="0 0 160 96" aria-hidden="true" focusable="false">
-              <path class="d" d="M22 48C40 6 84 6 102 48M22 48C50 104 114 104 142 48"/>
-              <path class="a" d="M22 48H62M62 48H102M62 48C80 86 124 86 142 48"/>
-              <path class="d" d="M102 48H142"/>
-              <circle class="n" cx="22" cy="48" r="7"/>
-              <circle class="n a" cx="62" cy="48" r="7"/>
-              <circle class="n" cx="102" cy="48" r="7"/>
-              <circle class="n a" cx="142" cy="48" r="7"/>
-              <circle class="af" cx="142" cy="48" r="2.5"/>
-            </svg>
-            <h4 class="project-title"><a href="https://github.com/jatinarora2409/darts" data-print="github.com/jatinarora2409/darts">Neural architecture search for image denoising, with a model-compression step</a></h4>
-            <p class="project-meta">Graduate project, done as a team<span class="vh">,</span> <span aria-hidden="true">·</span> Python<span class="vh">,</span> <span aria-hidden="true">·</span> 2020<span class="vh">,</span> <span class="project-note">A fork that builds on the open-source DARTS code</span></p>
-            <p class="project-text">Adapts DARTS neural architecture search from image classification to image denoising: a loader for paired noisy and clean smartphone images (SIDD), a searched denoising cell trained with a mean-squared-error loss, and a deep-compression-style step (pruning, weight sharing, Huffman coding) applied to the result.</p>
-          </article>
-        </div>
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Experience ========== -->
-  <section id="experience" class="sec" aria-labelledby="experience-heading">
-    <div class="wrap sec-grid">
-      <header class="sec-head">
-        <p class="sec-idx" aria-hidden="true">04</p>
-        <h2 id="experience-heading">Experience</h2>
-        <p class="sec-intro">Most recent first.</p>
-      </header>
-      <div class="sec-body">
-        <ul class="ledger" role="list">
-          <li>
-            <div class="ledger-what">Member of Technical Staff, Harvey AI<span class="vh">, </span><span class="ledger-note">Retrieval and retrieval evaluation over large collections of legal documents. Also AI agents, and assistant behavior and architecture.</span></div>
-            <div class="ledger-when">2026<span aria-hidden="true"> – </span><span class="vh"> to </span>Present</div>
-          </li>
-          <li>
-            <div class="ledger-what">AI Lead, Aida<span class="vh">, </span><span class="ledger-note">AI agent systems, including a multi-agent framework and embedding-based matching.</span></div>
-            <div class="ledger-when">2025<span aria-hidden="true"> – </span><span class="vh"> to </span>2026</div>
-          </li>
-          <li>
-            <div class="ledger-what">Senior Software Engineer, Google<span class="vh">, </span><span class="ledger-note">An agentic system to review contracts and their corresponding invoices, with humans in the loop. Also methods for querying private, access-controlled data through natural-language interfaces.</span></div>
-            <div class="ledger-when">2021<span aria-hidden="true"> – </span><span class="vh"> to </span>2025</div>
-          </li>
-          <li>
-            <div class="ledger-what">Member of Technical Staff, Nutanix<span class="vh">, </span><span class="ledger-note">Machine learning for infrastructure management.</span></div>
-            <div class="ledger-when">2021</div>
-          </li>
-          <li>
-            <div class="ledger-what">Data Science Intern (part-time), Informatica<span class="vh">, </span><span class="ledger-note">Entity matching without labeled data.</span></div>
-            <div class="ledger-when">2020</div>
-          </li>
-          <li>
-            <div class="ledger-what">Software Development Engineer, Expedia Group (India)<span class="vh">, </span><span class="ledger-note">Backend services.</span></div>
-            <div class="ledger-when">2017<span aria-hidden="true"> – </span><span class="vh"> to </span>2019</div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== Education ========== -->
-  <section id="education" class="sec" aria-labelledby="education-heading">
-    <div class="wrap sec-grid">
-      <header class="sec-head">
-        <p class="sec-idx" aria-hidden="true">05</p>
-        <h2 id="education-heading">Education</h2>
-      </header>
-      <div class="sec-body">
-        <ol class="timeline" role="list">
-          <li class="entry">
-            <h3 class="entry-org">University of Wisconsin-Madison</h3>
-            <p class="entry-dates"><time datetime="2019">2019</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2020">2020</time></p>
-            <p class="entry-title">MS, Computer Sciences<span class="vh">, </span><span class="entry-desc">GPA&nbsp;4.0/4.0</span></p>
-          </li>
-          <li class="entry">
-            <h3 class="entry-org">PEC University of Technology, Chandigarh</h3>
-            <p class="entry-dates"><time datetime="2013">2013</time><span aria-hidden="true"> – </span><span class="vh"> to </span><time datetime="2017">2017</time></p>
-            <p class="entry-title">BTech, Computer Science and Engineering<span class="vh">, </span><span class="entry-desc">GPA&nbsp;9.13/10, with honors</span></p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
+<!-- ========== References ========== -->
+<section id="references" aria-labelledby="references-heading">
+  <h2 id="references-heading">References</h2>
+  <p class="intro-line">Work by others that the text above points to.</p>
+  <ol class="refs">
+      <li id="ref-1">Yao et al. <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>. ICLR, 2023.</li>
+      <li id="ref-2">Trivedi et al. <a href="https://aclanthology.org/2023.acl-long.557/">Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions</a>. ACL, 2023.</li>
+      <li id="ref-3">Asai et al. <a href="https://arxiv.org/abs/2310.11511">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</a>. ICLR, 2024.</li>
+      <li id="ref-4">Lewis et al. <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. NeurIPS, 2020.</li>
+      <li id="ref-5">Wu et al. <a href="https://arxiv.org/abs/2308.08155">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</a>. COLM, 2024.</li>
+      <li id="ref-6">Cemri et al. <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>. NeurIPS Datasets and Benchmarks Track, 2025.</li>
+      <li id="ref-7">Zobel. <a href="https://doi.org/10.1145/290941.291014">How Reliable are the Results of Large-Scale Information Retrieval Experiments?</a>. SIGIR, 1998.</li>
+      <li id="ref-8">Buckley and Voorhees. <a href="https://www.nist.gov/publications/retrieval-evaluation-incomplete-information">Retrieval Evaluation with Incomplete Information</a>. SIGIR, 2004.</li>
+      <li id="ref-9">Grossman and Cormack. <a href="https://scholarship.richmond.edu/jolt/vol17/iss3/5/">Technology-Assisted Review in E-Discovery Can Be More Effective and More Efficient Than Exhaustive Manual Review</a>. Richmond Journal of Law &amp; Technology, 2011.</li>
+      <li id="ref-10">Robertson and Zaragoza. <a href="https://doi.org/10.1561/1500000019">The Probabilistic Relevance Framework: BM25 and Beyond</a>. Foundations and Trends in Information Retrieval, 2009.</li>
+      <li id="ref-11">Karpukhin et al. <a href="https://aclanthology.org/2020.emnlp-main.550/">Dense Passage Retrieval for Open-Domain Question Answering</a>. EMNLP, 2020.</li>
+      <li id="ref-12">Cormack, Clarke and Büttcher. <a href="https://doi.org/10.1145/1571941.1572114">Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods</a>. SIGIR, 2009.</li>
+      <li id="ref-13">Bruch, Gai and Ingber. <a href="https://arxiv.org/abs/2210.11934">An Analysis of Fusion Functions for Hybrid Retrieval</a>. ACM Transactions on Information Systems, 2023.</li>
+      <li id="ref-14">Nogueira and Cho. <a href="https://arxiv.org/abs/1901.04085">Passage Re-ranking with BERT</a>. arXiv preprint, 2019.</li>
+      <li id="ref-15">Chen et al. <a href="https://aclanthology.org/2024.emnlp-main.845/">Dense X Retrieval: What Retrieval Granularity Should We Use?</a>. EMNLP, 2024.</li>
+      <li id="ref-16">Günther et al. <a href="https://arxiv.org/abs/2409.04701">Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</a>. arXiv preprint, 2024.</li>
+      <li id="ref-17">Kusupati et al. <a href="https://arxiv.org/abs/2205.13147">Matryoshka Representation Learning</a>. NeurIPS, 2022.</li>
+      <li id="ref-18">Jégou, Douze and Schmid. <a href="https://doi.org/10.1109/TPAMI.2010.57">Product Quantization for Nearest Neighbor Search</a>. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2011.</li>
+      <li id="ref-19">Malkov and Yashunin. <a href="https://arxiv.org/abs/1603.09320">Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs</a>. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2020.</li>
+      <li id="ref-20">Muennighoff et al. <a href="https://aclanthology.org/2023.eacl-main.148/">MTEB: Massive Text Embedding Benchmark</a>. EACL, 2023.</li>
+      <li id="ref-21">Thakur et al. <a href="https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html">BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models</a>. NeurIPS Datasets and Benchmarks Track, 2021.</li>
+      <li id="ref-22">Mudgal et al. <a href="https://pages.cs.wisc.edu/~anhai/papers1/deepmatcher-sigmod18.pdf">Deep Learning for Entity Matching: A Design Space Exploration</a>. SIGMOD, 2018.</li>
+      <li id="ref-23">Rössler et al. <a href="https://arxiv.org/abs/1901.08971">FaceForensics++: Learning to Detect Manipulated Facial Images</a>. ICCV, 2019.</li>
+      <li id="ref-24">Szegedy et al. <a href="https://arxiv.org/abs/1512.00567">Rethinking the Inception Architecture for Computer Vision</a>. CVPR, 2016.</li>
+      <li id="ref-25">Chollet. <a href="https://arxiv.org/abs/1610.02357">Xception: Deep Learning with Depthwise Separable Convolutions</a>. CVPR, 2017.</li>
+      <li id="ref-26">Schroff, Kalenichenko and Philbin. <a href="https://arxiv.org/abs/1503.03832">FaceNet: A Unified Embedding for Face Recognition and Clustering</a>. CVPR, 2015.</li>
+      <li id="ref-27">Liu, Simonyan and Yang. <a href="https://arxiv.org/abs/1806.09055">DARTS: Differentiable Architecture Search</a>. ICLR, 2019.</li>
+      <li id="ref-28">Abdelhamed, Lin and Brown. <a href="https://abdokamel.github.io/sidd/">A High-Quality Denoising Dataset for Smartphone Cameras</a>. CVPR, 2018.</li>
+      <li id="ref-29">Han, Mao and Dally. <a href="https://arxiv.org/abs/1510.00149">Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding</a>. ICLR, 2016.</li>
+  </ol>
+</section>
 
 </main>
 
-<!-- ========== Contact ========== -->
-<footer class="foot" id="contact" aria-labelledby="contact-heading">
-  <div class="wrap sec-grid">
-    <div class="sec-head">
-      <p class="sec-idx" aria-hidden="true">06</p>
-      <h2 id="contact-heading">Contact</h2>
-    </div>
-    <div class="sec-body">
-      <address>
-        <p class="contact-email">
-          <a href="mailto:jatinarora2409@gmail.com">jatinarora2409@gmail.com</a>
-          <button type="button" class="ctl copy" data-copy="jatinarora2409@gmail.com" aria-label="Copy email address" hidden>Copy</button>
-          <span class="vh" role="status" data-copy-status></span>
-        </p>
-        <dl class="contact-list">
-          <div>
-            <dt>GitHub</dt>
-            <dd><a rel="me" href="https://github.com/jatinarora2409">github.com/jatinarora2409</a></dd>
-          </div>
-          <div>
-            <dt>LinkedIn</dt>
-            <dd><a rel="me" href="https://www.linkedin.com/in/jatinarora2409/">linkedin.com/in/jatinarora2409</a></dd>
-          </div>
-          <div>
-            <dt>ORCID</dt>
-            <dd><a rel="me" href="https://orcid.org/0009-0007-7610-872X">orcid.org/0009-0007-7610-872X</a></dd>
-          </div>
-          <div>
-            <dt>OpenReview</dt>
-            <dd><a rel="me" href="https://openreview.net/profile?id=~Jatin_Arora2">openreview.net/profile?id=~Jatin_Arora2</a></dd>
-          </div>
-        </dl>
-      </address>
-      <p class="fine"><a href="#top">Back to top</a><span aria-hidden="true"> · </span><span>This site reflects my personal views.</span><span aria-hidden="true"> · </span><span>Last updated December 2026.</span><span aria-hidden="true"> · </span><span>No trackers, no external requests.</span></p>
-    </div>
-  </div>
+<footer>
+  <p>This site reflects my personal views. Last updated December 2026. <a href="#top">Back to top</a></p>
 </footer>
-
-<script src="script.js"></script>
 </body>
 </html>
