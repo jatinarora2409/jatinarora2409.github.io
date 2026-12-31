@@ -100,7 +100,7 @@
   <ol class="questions">
       <li>
         <h3>What should retrieval return when the searcher is an agent?</h3>
-        <p>In agentic search the agent writes the queries itself, reads the results and decides whether to search again <span class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>, <a href="#ref-3">3</a>]</span>. That goes beyond retrieving once and then generating an answer <span class="cite">[<a href="#ref-4">4</a>]</span>. Single-query metrics at a fixed cutoff miss most of it. What matters is whether the evidence was found somewhere across the whole sequence of searches, and at what cost in tool calls and context. I am interested in what a search tool should expose to an agent, how results can signal that nothing relevant exists, and how to evaluate a retriever by the sessions it produces.</p>
+        <p>In agentic search the agent decides when to search, usually writes the queries itself, reads the results and decides whether to search again <span class="cite">[<a href="#ref-1">1</a>, <a href="#ref-2">2</a>, <a href="#ref-3">3</a>]</span>. That goes beyond retrieving once and then generating an answer <span class="cite">[<a href="#ref-4">4</a>]</span>. Single-query metrics at a fixed cutoff miss most of it. What matters is whether the evidence was found somewhere across the whole sequence of searches, and at what cost in tool calls and context. I am interested in what a search tool should expose to an agent, how results can signal that nothing relevant exists, and how to evaluate a retriever by the sessions it produces.</p>
       </li>
       <li>
         <h3>When does splitting a task across several agents help?</h3>
@@ -108,11 +108,11 @@
       </li>
       <li>
         <h3>How do you estimate recall when relevance judgments are incomplete?</h3>
-        <p>In a large collection nobody can judge every candidate for every query, so test collections rely on pooled, partial judgments <span class="cite">[<a href="#ref-7">7</a>, <a href="#ref-8">8</a>]</span>. Legal search sharpens the problem, because a missed document usually costs more than an extra one to read, and document review is judged largely on recall <span class="cite">[<a href="#ref-9">9</a>]</span>. I am interested in how far sampling and partial judgments can be trusted for recall, and in how a query set built on one snapshot of a collection holds up as documents are added.</p>
+        <p>In a large collection nobody can judge every candidate for every query, so test collections rely on pooled, partial judgments <span class="cite">[<a href="#ref-7">7</a>, <a href="#ref-8">8</a>]</span>. Legal search sharpens the problem, because a missed document usually costs more than an extra one to read. Recall is a central measure of document review, and even exhaustive manual review misses many relevant documents <span class="cite">[<a href="#ref-9">9</a>]</span>. I am interested in how far sampling and partial judgments can be trusted for recall, and in how a query set built on one snapshot of a collection holds up as documents are added.</p>
       </li>
       <li>
         <h3>When should the fusion of lexical and vector retrieval depend on the query?</h3>
-        <p>Full-text search with a ranking function such as BM25 <span class="cite">[<a href="#ref-10">10</a>]</span> matches exact terms, so it does well on names, citations and rare words and misses paraphrases. Dense retrieval <span class="cite">[<a href="#ref-11">11</a>]</span> generalizes over wording and can blur exact strings. Reciprocal rank fusion <span class="cite">[<a href="#ref-12">12</a>]</span> is a common default because it needs almost no tuning, and a weighted combination of scores can do better when there are labeled queries to tune it <span class="cite">[<a href="#ref-13">13</a>]</span>. A reranker then reads the fused list <span class="cite">[<a href="#ref-14">14</a>]</span>. I am interested in when one fixed way of fusing the two is enough, when the weighting should change with the query, and how deep a reranker has to read before the gain flattens.</p>
+        <p>Full-text search with a ranking function such as BM25 <span class="cite">[<a href="#ref-10">10</a>]</span> matches exact terms, so it does well on names, citations and rare words and misses paraphrases. Dense retrieval <span class="cite">[<a href="#ref-11">11</a>]</span> generalizes over wording and can blur exact strings. Reciprocal rank fusion <span class="cite">[<a href="#ref-12">12</a>]</span> is a common default because it works on ranks alone, with no score normalization. A weighted combination of scores can do better when there are labeled queries to tune it <span class="cite">[<a href="#ref-13">13</a>]</span>. A reranker then reads the fused list <span class="cite">[<a href="#ref-14">14</a>]</span>. I am interested in when one fixed way of fusing the two is enough, when the weighting should change with the query, and how deep a reranker has to read before the gain flattens.</p>
       </li>
       <li>
         <h3>What is the right unit of retrieval in a long document?</h3>
@@ -120,7 +120,7 @@
       </li>
       <li>
         <h3>Where does embedding quality stop paying for itself?</h3>
-        <p>A larger embedding model and a higher-dimensional vector can raise recall. A larger model costs more to run when indexing, and higher-dimensional vectors cost more to store and search. Embeddings that can be truncated <span class="cite">[<a href="#ref-17">17</a>]</span>, quantization <span class="cite">[<a href="#ref-18">18</a>]</span> and approximate search <span class="cite">[<a href="#ref-19">19</a>]</span> each trade some of that recall for lower cost. Public benchmarks rank embedding models <span class="cite">[<a href="#ref-20">20</a>, <a href="#ref-21">21</a>]</span>, and those rankings do not always carry over to a specialized domain. I am interested in how to measure these trade-offs on the target collection.</p>
+        <p>A larger embedding model and a higher-dimensional vector can raise recall. A larger model costs more to run when indexing, and higher-dimensional vectors cost more to store and search. Embeddings that can be truncated <span class="cite">[<a href="#ref-17">17</a>]</span>, quantization <span class="cite">[<a href="#ref-18">18</a>]</span> and approximate search <span class="cite">[<a href="#ref-19">19</a>]</span> each trade some of that recall for lower cost. Public benchmarks compare retrieval and embedding models <span class="cite">[<a href="#ref-20">20</a>, <a href="#ref-21">21</a>]</span>, and those rankings do not always carry over to a specialized domain. I am interested in how to measure these trade-offs on the target collection.</p>
       </li>
   </ol>
 </section>
@@ -131,7 +131,7 @@
   <p class="intro-line">Unpublished projects from my graduate and undergraduate degrees.</p>
   <h3 class="sub">Supervised by faculty</h3>
   <ul class="rows">
-      <li><span class="when">2019 – 2020</span><div><strong>Entity matching using deep learning</strong><br>MS project under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>, in the line of work on deep learning for entity matching <span class="cite">[<a href="#ref-22">22</a>]</span>. Continued in a part-time internship at <a href="https://www.informatica.com/">Informatica</a>, on entity matching without labeled data using tuple embeddings and autoencoders.</div></li>
+      <li><span class="when">2019 – 2020</span><div><strong>Entity matching using deep learning</strong><br>MS project under <a href="https://pages.cs.wisc.edu/~anhai/">Prof. AnHai Doan</a>, in the line of work on deep learning for entity matching <span class="cite">[<a href="#ref-22">22</a>]</span>. A part-time internship at <a href="https://www.informatica.com/">Informatica</a>, also under Prof. Doan, covered entity matching without labeled data using tuple embeddings and autoencoders.</div></li>
       <li><span class="when">2019</span><div><strong>Analysis of approximate data streaming algorithms</strong><br>Under <a href="https://pages.cs.wisc.edu/~paris/">Prof. Paris Koutris</a>.</div></li>
       <li><span class="when">2016</span><div><strong>Search engine as a service</strong><br>Undergraduate capstone project at <a href="https://pec.ac.in/">PEC University of Technology</a>, under <a href="https://pec.ac.in/cse/faculty/rajesh-kumar-bhatia">Dr. Rajesh Bhatia</a>.</div></li>
   </ul>
@@ -161,8 +161,8 @@
       <li id="ref-3">Asai et al. <a href="https://arxiv.org/abs/2310.11511">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</a>. ICLR, 2024.</li>
       <li id="ref-4">Lewis et al. <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. NeurIPS, 2020.</li>
       <li id="ref-5">Wu et al. <a href="https://arxiv.org/abs/2308.08155">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</a>. COLM, 2024.</li>
-      <li id="ref-6">Cemri et al. <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>. NeurIPS Datasets and Benchmarks Track, 2025.</li>
-      <li id="ref-7">Zobel. <a href="https://doi.org/10.1145/290941.291014">How Reliable are the Results of Large-Scale Information Retrieval Experiments?</a>. SIGIR, 1998.</li>
+      <li id="ref-6">Cemri et al. <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> NeurIPS Datasets and Benchmarks Track, 2025.</li>
+      <li id="ref-7">Zobel. <a href="https://doi.org/10.1145/290941.291014">How Reliable are the Results of Large-Scale Information Retrieval Experiments?</a> SIGIR, 1998.</li>
       <li id="ref-8">Buckley and Voorhees. <a href="https://www.nist.gov/publications/retrieval-evaluation-incomplete-information">Retrieval Evaluation with Incomplete Information</a>. SIGIR, 2004.</li>
       <li id="ref-9">Grossman and Cormack. <a href="https://scholarship.richmond.edu/jolt/vol17/iss3/5/">Technology-Assisted Review in E-Discovery Can Be More Effective and More Efficient Than Exhaustive Manual Review</a>. Richmond Journal of Law &amp; Technology, 2011.</li>
       <li id="ref-10">Robertson and Zaragoza. <a href="https://doi.org/10.1561/1500000019">The Probabilistic Relevance Framework: BM25 and Beyond</a>. Foundations and Trends in Information Retrieval, 2009.</li>
@@ -170,7 +170,7 @@
       <li id="ref-12">Cormack, Clarke and Büttcher. <a href="https://doi.org/10.1145/1571941.1572114">Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods</a>. SIGIR, 2009.</li>
       <li id="ref-13">Bruch, Gai and Ingber. <a href="https://arxiv.org/abs/2210.11934">An Analysis of Fusion Functions for Hybrid Retrieval</a>. ACM Transactions on Information Systems, 2023.</li>
       <li id="ref-14">Nogueira and Cho. <a href="https://arxiv.org/abs/1901.04085">Passage Re-ranking with BERT</a>. arXiv preprint, 2019.</li>
-      <li id="ref-15">Chen et al. <a href="https://aclanthology.org/2024.emnlp-main.845/">Dense X Retrieval: What Retrieval Granularity Should We Use?</a>. EMNLP, 2024.</li>
+      <li id="ref-15">Chen et al. <a href="https://aclanthology.org/2024.emnlp-main.845/">Dense X Retrieval: What Retrieval Granularity Should We Use?</a> EMNLP, 2024.</li>
       <li id="ref-16">Günther et al. <a href="https://arxiv.org/abs/2409.04701">Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</a>. arXiv preprint, 2024.</li>
       <li id="ref-17">Kusupati et al. <a href="https://arxiv.org/abs/2205.13147">Matryoshka Representation Learning</a>. NeurIPS, 2022.</li>
       <li id="ref-18">Jégou, Douze and Schmid. <a href="https://doi.org/10.1109/TPAMI.2010.57">Product Quantization for Nearest Neighbor Search</a>. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2011.</li>
